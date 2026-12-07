@@ -6,7 +6,7 @@
   },
   "net_nodes": {
     "_register": "TP-21",
-    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx node arrays, extracted by `node tools/pipeline/run.ts thps4_levels/thugpro_compare.ts --extract-thugpro` (places only: pos = THUG2's Pos axes)",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx node arrays, extracted by `node thps4_levels/thugpro_compare.ts --extract-thugpro` (places only: pos = THUG2's Pos axes)",
     "SkateShop": {
       "crowns": [
         {
@@ -127,7 +127,7 @@
   },
   "node_moves": {
     "_register": "TP-22",
-    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node tools/pipeline/run.ts thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
     "Cnv": {
       "TRG_G_HS_RestartNode": {
         "pos": [
@@ -205,7 +205,7 @@
   },
   "node_renames": {
     "_register": "TP-23",
-    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node tools/pipeline/run.ts thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
     "Hof": {
       "TRG_G_HighCombo_Pro": "TRG_G_PS_Pro",
       "TRG_G_HighCombo_RestartNode": "TRG_G_PS_RestartNode"
@@ -213,7 +213,7 @@
   },
   "node_flags": {
     "_register": "TP-24",
-    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node tools/pipeline/run.ts thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
     "Alc": {
       "Proset2_aw_FloatingTargetFroth01": {
         "remove": [
@@ -227,6 +227,11 @@
       }
     },
     "Cnv": {
+      "TRG_G_PS_Pro": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
       "TRGP_CompExit": {
         "remove": [
           "CreatedAtStart"
@@ -387,6 +392,11 @@
         ]
       },
       "TRG_Rl_Crne_B_Trk_08": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "Bucky_Manager": {
         "remove": [
           "AbsentInNetGames"
         ]
@@ -729,9 +739,54 @@
       }
     },
     "Lon": {
+      "TRG_Lon_Car_ParkGarage01": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Lon_Car_ParkGarage02": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Lon_Car_ParkGarage05": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Lon_Car_ParkGarage06": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Lon_Car_ParkGarage11": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Lon_Car_ParkGarage16": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
       "TRG_ParkingGarrage_Elevator": {
         "add": [
           "CreatedAtStart"
+        ]
+      },
+      "TRG_Lon_Car_ParkGarage_Gap01": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Lon_Car_ParkGarage_Gap03": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Lon_Car_ParkGarage_Gap04": {
+        "remove": [
+          "AbsentInNetGames"
         ]
       },
       "TRG_Lon_Garage_ElevatorDoor01": {
@@ -762,6 +817,26 @@
       "TRG_Lon_Bitch_Right_Spit": {
         "remove": [
           "CreatedAtStart"
+        ]
+      },
+      "TRG_Lon_Proxim_fountain": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Lon_SFX_fountain": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Lon_Proxim_fountain01": {
+        "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Lon_SFX_fountain01": {
+        "remove": [
+          "AbsentInNetGames"
         ]
       }
     },
@@ -799,6 +874,56 @@
       "TRGP_G_COUNTER2_Gap05": {
         "add": [
           "CreatedAtStart"
+        ]
+      },
+      "TRG_Pigeon": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Pigeon01": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Pigeon02": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Pigeon03": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Pigeon04": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Pigeon05": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Pigeon06": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Pigeon07": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Pigeon08": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Pigeon09": {
+        "add": [
+          "AbsentInNetGames"
         ]
       },
       "P7_Seal_Ladder": {
@@ -981,12 +1106,22 @@
         "remove": [
           "CreatedAtStart"
         ]
+      },
+      "TRG_RastaPopolus": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Deck_MainJets": {
+        "add": [
+          "AbsentInNetGames"
+        ]
       }
     }
   },
   "trick_objects": {
     "_register": "TP-25",
-    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node tools/pipeline/run.ts thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
     "Sch": {
       "Sk3Ed_Gb_20x11": {
         "trick_object": true,
@@ -1040,7 +1175,7 @@
   },
   "rail_terrains": {
     "_register": "TP-26",
-    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node tools/pipeline/run.ts thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
     "Alc": {
       "ter_DockLampWire01": {
         "type": "Metal",
@@ -2496,14 +2631,14 @@
   },
   "removed_nodes": {
     "_register": "TP-27",
-    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node tools/pipeline/run.ts thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
     "Zoo": [
       "TRG_meerkat_10"
     ]
   },
   "added_nodes": {
     "_register": "TP-27",
-    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node tools/pipeline/run.ts thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
     "Kon": [
       {
         "name": "TRG_Night_LevelLight_thugpro_2770",
@@ -3839,7 +3974,7 @@
   },
   "collision_duplicates": {
     "_register": "TP-28",
-    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node tools/pipeline/run.ts thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx / <level>col.prx against THPS4's own Game\\data\\levels files, extracted by `node thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.ts; pos = THUG2's Pos axes)",
     "Sch": [
       "dt_Post_LOD",
       "dt_Post_LOD01",
@@ -4256,7 +4391,7 @@
   },
   "thugpro_new": {
     "_register": "TPN-THPS4-1 ... TPN-THPS4-5 (README.md here: \"New in THUGPRO (not in any source game)\")",
-    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx (its level files: <level>.qb, <level>_scripts.qb, <level>_thugpro.qb, models) against THPS4's own Game\\data\\levels files, extracted by `node tools/pipeline/run.ts thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_new.ts)",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx (its level files: <level>.qb, <level>_scripts.qb, <level>_thugpro.qb, models) against THPS4's own Game\\data\\levels files, extracted by `node thps4_levels/thugpro_compare.ts --extract-thugpro` (thugpro_new.ts)",
     "_note": "THUGPRO's own content, in no source game - by reference only: `files` name THUGPRO's archive, the entry, its size and SHA-256; the converter reads the bytes from the user's install (--thugpro) and leaves a level's content out with a warning when the install or a file differs. --compat none and --no-thugpro-new leave all of it out; models (shown_by_thugpro false: THUGPRO's shipped scripts don't place them) only with --thugpro-banners",
     "files": {
       "hof/hof": {
@@ -4681,7 +4816,7 @@
           "node": "TRG_ParkingGarrage_Elevator",
           "script": "TRG_ParkingGarrage_ElevatorScript"
         },
-        "why": "THUGPRO's teleport on it (THUGPRO_Televator: our thps4_tp_televator)",
+        "why": "THUGPRO's teleport on it (THUGPRO_Televator: our THUGPRO_Televator)",
         "file": "lon/lon"
       },
       {
@@ -5357,7 +5492,7 @@
           "node": "TRGP_Teleport01",
           "script": "TRGP_Teleport01Script"
         },
-        "why": "THUGPRO's teleport on it (THUGPRO_Televator: our thps4_tp_televator)",
+        "why": "THUGPRO's teleport on it (THUGPRO_Televator: our THUGPRO_Televator)",
         "file": "zoo/zoo"
       },
       {
@@ -5369,7 +5504,7 @@
           "node": "TRGP_LeavingArea02",
           "script": "TRGP_LeavingArea02Script"
         },
-        "why": "THUGPRO's teleport on it (THUGPRO_Televator: our thps4_tp_televator)",
+        "why": "THUGPRO's teleport on it (THUGPRO_Televator: our THUGPRO_Televator)",
         "file": "zoo/zoo"
       },
       {
@@ -5381,7 +5516,7 @@
           "node": "TRGP_TeleportZookeeper",
           "script": "TRGP_TeleportZookeeperScript"
         },
-        "why": "THUGPRO's teleport on it (THUGPRO_Televator: our thps4_tp_televator)",
+        "why": "THUGPRO's teleport on it (THUGPRO_Televator: our THUGPRO_Televator)",
         "file": "zoo/zoo"
       },
       {
@@ -5393,7 +5528,7 @@
           "node": "TRGP_TeleportZookeeper01",
           "script": "TRGP_TeleportZookeeper01Script"
         },
-        "why": "THUGPRO's teleport on it (THUGPRO_Televator: our thps4_tp_televator)",
+        "why": "THUGPRO's teleport on it (THUGPRO_Televator: our THUGPRO_Televator)",
         "file": "zoo/zoo"
       },
       {
