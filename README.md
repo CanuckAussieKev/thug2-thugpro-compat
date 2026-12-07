@@ -58,6 +58,9 @@ listed is internal:
   `profileFileToWrite` (and core's `Profile`, `Entry`, `Op`, `OPS` again).
 - `hand_edits.ts` - the register's node / collision edits: `applyNodeEdits`, `applyColEdits`, `checkEdits`, the JSON
   value form (`encode` / `decode`).
+- `thugpro_goals.ts` - TP-73, a level's goal scripts as THUGPRO's: `openThugpro` / `ThugproScripts` (THUGPRO's
+  install read once), `goalScripts`, `goalSettings` (the register's `goal_scripts` switch), `replaceScripts`,
+  `rawScripts`, `namesOf`.
 - `thugpro_nodes.ts` - node array helpers: `nodeArray`, `nameOf`, `position`, `maxDiff`, `TOLERANCE`, `compactJson`.
 - `thugpro/online_levels.ts` - THUGPRO's online levels (TP-R14): `thugproLevelLoads` (their load scripts' checksums;
   none with `--compat none`), `readInstall`, `onlineLevels`, `OnlineLevel`.

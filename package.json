@@ -25,6 +25,10 @@
       "types": "./thugpro/online_levels.ts",
       "default": "./thugpro/online_levels.js"
     },
+    "./thugpro_goals.ts": {
+      "types": "./thugpro_goals.ts",
+      "default": "./thugpro_goals.js"
+    },
     "./thugpro_nodes.ts": {
       "types": "./thugpro_nodes.ts",
       "default": "./thugpro_nodes.js"
