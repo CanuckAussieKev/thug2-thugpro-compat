@@ -339,6 +339,15 @@ export function applyColEdits(col: thug2Col.ColFile, edits: LevelEdits, code: st
     return [out, report.length ? [`  THUGPRO hand edits: ${report.join("; ")}`] : []];
 }
 
+// The collision edits (TP-37 / TP-38 / TP-39) a register file's `hand_edits` section has for a level, or undefined: the
+// THPS3 / THPS4 / THAW ports' per-face differences to THUGPRO's (tools/compat/extract_col_edits.ts). THUG2_NO_COL_EDITS=1
+// leaves them out (what the extractor measures against).
+export function levelColEdits(section: Record<string, unknown>, level: string): LevelEdits | undefined {
+    if (process.env.THUG2_NO_COL_EDITS) return undefined;
+    const edits = section[level.toLowerCase()] as LevelEdits | undefined;
+    return edits !== undefined && typeof edits === "object" ? edits : undefined;
+}
+
 // --- counting and checking --------------------------------------------------------------------------------------------
 
 // How many edits of each section a level has (the unit: nodes, rails, faces, objects, vertices).
