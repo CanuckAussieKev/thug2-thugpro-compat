@@ -48,6 +48,9 @@ export interface FaceValues {
 export interface ColRemoval {
     faces: number;
     remove: "all" | number[];
+    // the vertices only the removed faces used go too, the rest renumbered (THUGPRO's object has fewer vertices: SC2's
+    // Qtr_Pipes29 - round TPGEO3; THPS4's College keeps such vertices)
+    compact?: boolean;
 }
 
 export interface ColReshape {
@@ -285,6 +288,21 @@ function rebuild(o: thug2Col.ColObject): void {
     o.bsp = o.faces.length ? thug2Col.buildTree(o.verts, o.faces) : { kind: "leaf", faces: [], low: 3 };
 }
 
+// The vertices only the faces just taken out used, taken out too (the others renumbered, in order; their intensities
+// with them): TP-38 `compact`, where THUGPRO's object has fewer vertices (SC2's Qtr_Pipes29: 28 vertices, 24 after its
+// 4 faces went - round TPGEO3); its THPS4 ones keep them (College's 10 objects).
+function compactRemoved(o: thug2Col.ColObject, before: ReadonlySet<number>): void {
+    const used = new Set(o.faces.flatMap((f) => [f[2], f[3], f[4]]));
+    const keep = o.verts.map((_, i) => used.has(i) || !before.has(i));
+    if (keep.every(Boolean)) return;
+    const index: number[] = [];
+    let n = 0;
+    for (const k of keep) index.push(k ? n++ : -1);
+    o.verts = o.verts.filter((_, i) => keep[i]);
+    o.intensities = Buffer.from(o.intensities.filter((_, i) => keep[i]));
+    o.faces = o.faces.map(([flags, terrain, a, b, c]) => [flags, terrain, index[a]!, index[b]!, index[c]!]);
+}
+
 // THUGPRO's collision edits on the converted collision (THUG1's objects, faces and vertices one for one). Returns
 // [collision, report lines].
 export function applyColEdits(col: thug2Col.ColFile, edits: LevelEdits, code: string): [thug2Col.ColFile, string[]] {
@@ -310,12 +328,18 @@ export function applyColEdits(col: thug2Col.ColFile, edits: LevelEdits, code: st
             continue;
         }
         const gone = new Set(e.remove);
+        const before = new Set(o.faces.flatMap((f) => [f[2], f[3], f[4]]));
         o.faces = o.faces.filter((_, i) => !gone.has(i));
         removedFaces += gone.size;
         // (every face taken out: the object goes too - THUGPRO's ports have none of such an object, round TPMATCH-THUG1)
         if (o.faces.length === 0) {
             drop.add(o);
             continue;
+        }
+        if (e.compact) {
+            if (edits.collision_reshaped?.[name] !== undefined)
+                throw new FormatError(`${code}: TP-38 / TP-39: ${name}'s vertices renumbered before they are moved`);
+            compactRemoved(o, before);
         }
         rebuild(o);
     }
