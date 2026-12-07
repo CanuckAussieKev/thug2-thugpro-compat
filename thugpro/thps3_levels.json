@@ -6310,6 +6310,13 @@
       }
     ]
   },
+  "collision_format": {
+    "_register": "TP-60",
+    "_note": "THUGPRO's THPS3 collision files (all 9 shared levels, measured by comparing every face: 0 differences in burn / foun / rio, the rest THUGPRO's hand edits - TP-19 and the faces made triggers / wallride): every object has float vertices (no fixed-point grid) and large faces (no u8 vertex indices), and the face flags are THUGPRO's own translation of THPS3's: `bits` maps each THPS3 flag bit to the THUG2 bits it makes (decimal): 1 -> 1, 2 -> 6 (not skatable, also wall-ridable), 4 -> 4, 8 -> 8, 16 (non-collidable) -> 9552 = 0x2550 (non-collidable, trigger, no skater shadow, no wall shadow, not taggable), 64 -> 64; every other bit (THPS3's camera 0x80, 0x20 decal, 0x100 / 0x200 / 0x400 shadows, 0x800, 0x1000, 0x2000 ...) makes none - THUGPRO neither inverts the camera bit nor keeps the shadow bits. The trigger bit is kept on every object. Off with --compat none (the converter's own layout and flags)",
+    "fixed_point": false,
+    "small_faces": false,
+    "bits": { "1": 1, "2": 6, "4": 4, "8": 8, "16": 9552, "64": 64 }
+  },
   "collision": {
     "_register": "TP-19",
     "_source": "THUGPRO's installed data\\pre\\<level>col.prx / <level>scn.prx against THPS3's Data\\Levels\\<Lvl>\\<lvl>.bsp: an object THUGPRO draws without collision (drop), the faces THUGPRO's object lacks (remove: THPS3's own corners, in THPS3's order). Extracted by thug2-thps3-level-converter/thps3_levels/thugpro_compare.ts --extract-thugpro (collisionEdits).",
