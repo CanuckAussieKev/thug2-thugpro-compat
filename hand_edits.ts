@@ -312,6 +312,11 @@ export function applyColEdits(col: thug2Col.ColFile, edits: LevelEdits, code: st
         const gone = new Set(e.remove);
         o.faces = o.faces.filter((_, i) => !gone.has(i));
         removedFaces += gone.size;
+        // (every face taken out: the object goes too - THUGPRO's ports have none of such an object, round TPMATCH-THUG1)
+        if (o.faces.length === 0) {
+            drop.add(o);
+            continue;
+        }
         rebuild(o);
     }
     if (drop.size || removedFaces) report.push(`TP-38 ${drop.size} collision objects and ${removedFaces} faces out`);
