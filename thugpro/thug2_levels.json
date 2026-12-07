@@ -445,6 +445,7 @@
           "what": "level_option",
           "class": "cosmetic",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "THUGPRO's host option \"(no menu item)\" (SERVER_LEVEL_CHANGE_02_ON): bo_LEVEL_CHANGE_02 off after loading, THUGPRO's state unless the host switches it",
           "scripts": [
@@ -1034,6 +1035,7 @@
           "what": "collision+rails",
           "class": "parity",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "Level_BA's setup_script BA_Setup -> THUGPRO's thugpro_BA_Setup (it creates / kills collision, rails nodes)",
           "scripts": [
@@ -1377,6 +1379,7 @@
           "what": "gaps",
           "class": "visible",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "BA's level scripts as THUGPRO's files have them (thugpro_ba.prx: levels\\BA\\thugpro\\BA.qb): 3 scripts changed / added: TRG_BA_BullAfter_BullScript, TRG_BA_Rail668Script, TRG_BA_Rail1350Script",
           "replace_scripts": [
@@ -1416,6 +1419,7 @@
           "what": "scripts",
           "class": "cosmetic",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "BA's level scripts as THUGPRO's files have them (thugpro_ba.prx: levels\\BA\\thugpro\\BA.qb): 77 scripts changed / added: TRG_BA_Restart_BridgePassableScript, TRG_BA_Restart_BridgeImpassableScript, TRG_BA_Restart_BullAfterScript, TRG_BA_Restart_BullBefore_SmokeStackScript, TRG_BA_BullBefore_Bull01Script, TRG_BA_Bull_BullDuring_OutOfTruckScript, TRG_BA_Bull_BullDuring_HospitalScript, TRG_BA_Bull_BullDuring_SantsBenchScript (+69 more)",
           "replace_scripts": [
@@ -2174,6 +2178,7 @@
           "what": "collision",
           "class": "parity",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "AU's level scripts as THUGPRO's files have them (thugpro_au.prx: levels\\AU\\thugpro\\AU.qb): 6 scripts changed / added: AU_thugpro_Setup (new), AU_thugpro_Initializer (new), TRG_PostEvent_A_CraneGrind04Script, TRG_PostEvent_A_CraneGrind01Script, TRG_56Script, TRG_57Script - they create / kill collision nodes",
           "replace_scripts": [
@@ -3002,6 +3007,7 @@
           "what": "collision",
           "class": "parity",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 2 collision nodes, CreatedAtStart taken off: Geo_PreEvent_A_InvColl01 (CreatedAtStart taken off), Geo_PreEvent_A_Wall01 (CreatedAtStart taken off)",
           "nodes": ["Geo_PreEvent_A_InvColl01", "Geo_PreEvent_A_Wall01"],
@@ -3018,6 +3024,7 @@
           "what": "scenery",
           "class": "cosmetic",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 3 scenery nodes, CreatedAtStart taken off: Geo_TrashBin02_Shadow (CreatedAtStart taken off), Geo_TrashBin01_Shadow (CreatedAtStart taken off), Geo_PreEvent_A_Wall02 (CreatedAtStart taken off)",
           "nodes": ["Geo_TrashBin02_Shadow", "Geo_TrashBin01_Shadow", "Geo_PreEvent_A_Wall02"],
@@ -3098,6 +3105,7 @@
           "what": "rails",
           "class": "parity",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 1 rails nodes, TriggerScript: TRG_PreEvent_A_Hydrant01 (TriggerScript: TRG_PreEvent_A_Hydrant01Script -> (none))",
           "nodes": ["TRG_PreEvent_A_Hydrant01"],
@@ -3676,6 +3684,7 @@
           "what": "collision",
           "class": "visible",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "SC's collision as THUGPRO's (sccol_thugpro.prx: levels\\SC\\SC.col.xbx): 4 objects, 10 faces - skylight02 (4 of 18 faces taken out, all backs of two-sided faces, trigger faces only), skylight08 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), Skylight09 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), Skylight001 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only)",
           "nodes": ["skylight02", "skylight08", "Skylight09", "Skylight001"],
@@ -4001,6 +4010,7 @@
           "what": "collision",
           "class": "visible",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "DJ's collision as THUGPRO's (djcol_thugpro.prx: levels\\DJ\\DJ.col.xbx): 1 objects, 2 faces - spray_03 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only)",
           "nodes": ["spray_03"],
@@ -4151,6 +4161,7 @@
           "what": "collision+rails",
           "class": "parity",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "LA's level scripts as THUGPRO's files have them (thugpro_la.prx: levels\\LA\\thugpro\\LA.qb, thugpro_la.prx: levels\\LA\\thugpro\\LA_scripts.qb): 21 scripts changed / added: TRGP_CarFall_E01Script, TRGP_CarFall_E03Script, LA_Main_Initializer, LA_Goals, LA_LowCarb, LA_combo_check, LA_incombo, AP_circlebench (+13 more) - they create / kill collision, rails nodes",
           "replace_scripts": [
@@ -4269,6 +4280,7 @@
           "what": "gaps",
           "class": "visible",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "LA's level scripts as THUGPRO's files have them (thugpro_la.prx: levels\\LA\\thugpro\\LA.qb, thugpro_la.prx: levels\\LA\\thugpro\\LA_scripts.qb): 5 scripts changed / added: LA_AndyManualS, LA_AndyManualE, LA_Gap_NG_End, LA_Gap_SG_End, LA_Gap_EG_End - they create / kill collision, rails nodes",
           "replace_scripts": [
@@ -4668,6 +4680,7 @@
           "what": "collision",
           "class": "visible",
           "enabled": true,
+          "scope": "outside career",
           "applicable": true,
           "description": "AP's collision as THUGPRO's (APcol_thugpro.prx: levels\\AP\\AP.col.xbx): 26 objects, 53 faces - TRGP_Gap_FuckPolice01 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_Gap_FuckPolice02 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_GrindTheDish05 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_GrindTheDish06 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_GrindTheDish07 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only) (+21 more)",
           "nodes": [
