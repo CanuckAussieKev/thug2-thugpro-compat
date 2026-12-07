@@ -4367,6 +4367,12 @@
         "size": 83760,
         "sha256": "fcd460e803c55607ebc010f1396b5ce0f31079ea51e58c229d26eb9d90b96bcc"
       },
+      "practice/practice_scripts": {
+        "prx": "data\\pre\\Practice_scripts.prx",
+        "entry": "levels\\practice\\practice_scripts.qb",
+        "size": 3068,
+        "sha256": "598540a71251241ab4b70b9a57c753375ab13a0721fce3c092cf316bf5feba6a"
+      },
       "sch/models\\leveleditor\\exported\\big_banner.mdl.xbx": {
         "prx": "data\\pre\\SCH_scripts.prx",
         "entry": "models\\leveleditor\\exported\\Big_Banner.mdl.xbx",
@@ -5423,6 +5429,83 @@
         },
         "why": "THUGPRO's script, run by the entries above",
         "file": "practice/practice"
+      },
+      {
+        "id": "TPN-THPS4-2",
+        "op": "add",
+        "rule": "option_items",
+        "target": {
+          "level": "Hof",
+          "global": "HOF_option_items"
+        },
+        "why": "THUGPRO's host option list: what the host's menu shows and the pro-set bits (messages 155-159) number",
+        "file": "hof/hof_thugpro"
+      },
+      {
+        "id": "TPN-THPS4-2",
+        "op": "add",
+        "rule": "option_items",
+        "target": {
+          "level": "Jnk",
+          "global": "JNK_option_items"
+        },
+        "why": "THUGPRO's host option list: what the host's menu shows and the pro-set bits (messages 155-159) number",
+        "file": "jnk/jnk_thugpro"
+      },
+      {
+        "id": "TPN-THPS4-2",
+        "op": "add",
+        "rule": "option_items",
+        "target": {
+          "level": "Lon",
+          "global": "LON_option_items"
+        },
+        "why": "THUGPRO's host option list: what the host's menu shows and the pro-set bits (messages 155-159) number",
+        "file": "lon/lon_thugpro"
+      },
+      {
+        "id": "TPN-THPS4-2",
+        "op": "add",
+        "rule": "option_items",
+        "target": {
+          "level": "SF2",
+          "global": "SF2_option_items"
+        },
+        "why": "THUGPRO's host option list: what the host's menu shows and the pro-set bits (messages 155-159) number",
+        "file": "sf2/sf2_thugpro"
+      },
+      {
+        "id": "TPN-THPS4-2",
+        "op": "add",
+        "rule": "option_items",
+        "target": {
+          "level": "Zoo",
+          "global": "zoo_option_items"
+        },
+        "why": "THUGPRO's host option list: what the host's menu shows and the pro-set bits (messages 155-159) number",
+        "file": "zoo/zoo_thugpro"
+      },
+      {
+        "id": "TPN-THPS4-2",
+        "op": "add",
+        "rule": "option_items",
+        "target": {
+          "level": "SkateShop",
+          "global": "PRACTICE_option_items"
+        },
+        "why": "THUGPRO's host option list: what the host's menu shows and the pro-set bits (messages 155-159) number",
+        "file": "practice/practice_scripts"
+      },
+      {
+        "id": "TPN-THPS4-2",
+        "op": "add",
+        "rule": "script",
+        "target": {
+          "level": "SkateShop",
+          "script": "PRACTICE_LEVEL_CHANGE_01"
+        },
+        "why": "THUGPRO's script, run by the entries above",
+        "file": "practice/practice_scripts"
       }
     ],
     "_not_taken": {
@@ -5431,7 +5514,7 @@
         "sound elevatordoorclose: played, but THUGPRO's level start-up doesn't load it"
       ],
       "SkateShop": [
-        "PRACTICE_LEVEL_CHANGE_01: the skate shop's host option (Open Fence): its default state force-creates InvisColl01 - the door walls - and the fences: the shop is our main menu's backdrop, its door stays open (TP-29 off)"
+        "PRACTICE_LEVEL_CHANGE_01: brought, not run at the start - the skate shop's host option (Open Fence): its default state force-creates InvisColl01 - the door walls - and the fences: the shop is our main menu's backdrop, its door stays open (TP-29 off)"
       ]
     }
   },

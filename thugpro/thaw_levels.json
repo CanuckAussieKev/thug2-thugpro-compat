@@ -38682,6 +38682,17 @@
         "id": "TPN-THAW-3",
         "op": "add",
         "target": {
+          "zone": "Z_OI",
+          "kind": "node",
+          "name": "TRG_Veh_Ferry01"
+        },
+        "why": "THUGPRO's vehicle",
+        "crc": 2042265186
+      },
+      {
+        "id": "TPN-THAW-3",
+        "op": "add",
+        "target": {
           "zone": "Z_MA",
           "kind": "node",
           "name": "Z_MA_MA_TB_Lightglow_02"
@@ -43600,10 +43611,6 @@
       ],
       "Z_OI": [
         {
-          "target": "TRG_Veh_Ferry01",
-          "why": "a vehicle not there at the start (THUGPRO's scripts make it): our port makes only the cars there at the start - its model veh\\veh_ferry\\veh_ferry.mdl not needed either"
-        },
-        {
           "target": "Cylinder01",
           "why": "the sky dome of THUGPRO's thaw_sky.scn.xbx (bundled in each level's scn.prx) - THAW's own TestLevel_Sky, which our port converts from THAW itself (thaw_sky: the same sector, 4 meshes of 18 / 50 / 18 / 18 vertices); not level content"
         }
@@ -43828,7 +43835,8 @@
           "rule": "THAW's own models (data\\models\\<path>.mdl / .tex / .col / .qb) of the Vehicles listed in `models`, converted to THUG2's model files (thaw_levels.convertThawModel: scene, textures, collision, the node array's rails); their Vehicles made THUG2's mover form with that model (thaw_scripts.PortedNodes.thawModelVehicle) instead of a stand-in car"
         },
         "models": [
-          "veh\\veh_sm_ferriscar\\veh_sm_ferriscar.mdl"
+          "veh\\veh_sm_ferriscar\\veh_sm_ferriscar.mdl",
+          "veh\\veh_ferry\\veh_ferry.mdl"
         ],
         "why": "Santa Monica's 12 ferris cars: THUG2 has no such model (they were drawn as sedans); THAW's own car carries two grind rails in its node array, which THUG2's rail manager moves with the car as the wheel turns (THAW's SM_FerrisWheelRotation locks them to it)",
         "switch": "thaw_models"

@@ -6462,7 +6462,9 @@
   "ungrounded_spawns": {
     "_register": "TP-68",
     "_source": "level_parity's 'spawn places on solid ground' item, THUGPRO's collision: a network restart with no ground under it in THUGPRO's own collision (a hand-placed spawn nobody tried). Ours turns such a restart into a plain one (PC-THPS3-7); THUGPRO keeps it a spawn, and the spawn slots after it (slot modulo the count) land on other nodes on the two machines without it",
-    "ware": ["TRG_Ware_Restart_HolyShi"]
+    "ware": [
+      "TRG_Ware_Restart_HolyShi"
+    ]
   },
   "collision_format": {
     "_register": "TP-60",
@@ -10770,6 +10772,883 @@
         "file": "levels\\ros\\ros.qb",
         "crc32": "52b44c45",
         "context": "object"
+      },
+      {
+        "op": "add",
+        "id": "TPN-THPS3-4",
+        "kind": "script",
+        "target": {
+          "level": "rio",
+          "name": "RIO_LEVEL_CHANGE_01"
+        },
+        "why": "THUGPRO's own script - in no THPS3 file",
+        "archive": "RIO_scripts.prx",
+        "file": "levels\\rio\\rio_scripts.qb",
+        "crc32": "02502623",
+        "context": "none"
+      },
+      {
+        "op": "add",
+        "id": "TPN-THPS3-4",
+        "kind": "script",
+        "target": {
+          "level": "rio",
+          "name": "THUGPRO_SafeKill"
+        },
+        "why": "THUGPRO's own helper script (its thugpro_qb), called by the level's host option toggles",
+        "archive": "thugpro_qb.prx",
+        "file": "qb\\thugpro\\thugpro_utils.qb",
+        "crc32": "3c7ed0c1",
+        "context": "none"
+      },
+      {
+        "op": "add",
+        "id": "TPN-THPS3-4",
+        "kind": "global",
+        "target": {
+          "level": "rio",
+          "name": "rio_option_items"
+        },
+        "why": "THUGPRO's host option list: what the host's menu shows and the pro-set bits (messages 155-159) number",
+        "archive": "RIO_scripts.prx",
+        "file": "levels\\rio\\rio_scripts.qb",
+        "crc32": "9d899a1f"
+      },
+      {
+        "op": "add",
+        "id": "TPN-THPS3-2",
+        "kind": "node",
+        "target": {
+          "level": "si",
+          "name": "TRG_FireCannonsProximity01"
+        },
+        "why": "THUGPRO's own proximnode node - in no THPS3 file",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "7229a55a"
+      },
+      {
+        "op": "add",
+        "id": "TPN-THPS3-4",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "TRG_FireCannonsProximity01Script"
+        },
+        "why": "THUGPRO's own script - in no THPS3 file",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "1cd64a63",
+        "context": "none"
+      },
+      {
+        "op": "add",
+        "id": "TPN-THPS3-4",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SI_LEVEL_CHANGE_01"
+        },
+        "why": "THUGPRO's own script - in no THPS3 file",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "04386d84",
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "add",
+        "id": "TPN-THPS3-4",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "THUGPRO_SafeKill"
+        },
+        "why": "THUGPRO's own helper script (its thugpro_qb), called by the level's host option toggles",
+        "archive": "thugpro_qb.prx",
+        "file": "qb\\thugpro\\thugpro_utils.qb",
+        "crc32": "3c7ed0c1",
+        "context": "none"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity01Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "1ff4654c",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity02Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "163e5858",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity03Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "a7a8b16b",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity04Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "05aa2270",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity05Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "b43ccb43",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity06Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "bdf6f657",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity07Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "0c601f64",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity08Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "2282d620",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity09Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "93143f13",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity10Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "11037b80",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity13Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "18c94694",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity14Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "bacbd58f",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity15Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "0b5d3cbc",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity16Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "029701a8",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity17Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "b301e89b",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity18Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "9de321df",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity19Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "2c75c8ec",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity20Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "0bd065c0",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity21Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "ba468cf3",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity22Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "b38cb1e7",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SITRG_Perched_Bird_Proximity23Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "021a58d4",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_BackSail_R01aScript"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "602d20f3",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_BackSail_R02aScript"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "ebe5af66",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_MidFrontSail04aScript"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "b1bf9577",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_MidFrontSail01aScript"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "f6970389",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_MidFrontSail02aScript"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "7d5f8c1c",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_MidFrontSail03aScript"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "0418096f",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_clubs_BrokenScript"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "b015f3d9",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SIShatterCeilingScript"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "194ab258",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SIShatterCeiling01Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "5152fbef",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SIShatterCeiling02Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "c506b27c",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SIShatterCeiling03Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "001a7732",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SIShatterCeiling04Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "36df271b",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SIShatterCeiling05Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "f3c3e255",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_clubs_broken02Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "0186844c",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_BackSail_R02a01Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "57e932ef",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_BackSail_R02a02Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "21de4db5",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_HJ_Trash01Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "bddc1e23",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "SISI_HJ_Trash02Script"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si.qb",
+        "crc32": "26b113f9",
+        "replaces": true,
+        "context": "skater"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "ALF_SI_Chest"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "fc6a0cf6",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "ALF_SI_FrontSail"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "be56106a",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "ALF_SI_FireCannons"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "8e667656",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "ALF_SI_Unhide_Inside"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "806381f9",
+        "replaces": true,
+        "context": "none"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "ALF_SI_BlowDoor"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "3fe670d7",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "ALF_SI_CheckFlags"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "02780cc9",
+        "replaces": true,
+        "context": "none"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "ALF_SI_JudgedEndScript"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "3584fa16",
+        "replaces": true,
+        "context": "none"
+      },
+      {
+        "op": "add",
+        "id": "TPN-THPS3-4",
+        "kind": "global",
+        "target": {
+          "level": "si",
+          "name": "si_option_items"
+        },
+        "why": "THUGPRO's host option list: what the host's menu shows and the pro-set bits (messages 155-159) number",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "d871bf03"
       }
     ],
     "_left_out": {
@@ -10899,42 +11778,42 @@
         {
           "kind": "node",
           "target": "TRG_Car_PathC_Car_OldsBlue01_carplant_collision",
-          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (#C653CCB8): an inert invisible box in ours, on a car that carries its own collision and triggers"
+          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (THUGPRO_TriggerCarPlant): an inert invisible box in ours, on a car that carries its own collision and triggers"
         },
         {
           "kind": "node",
           "target": "TRG_Car_PathB_Car_MicroBusGrey01_carplant_collision",
-          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (#C653CCB8): an inert invisible box in ours, on a car that carries its own collision and triggers"
+          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (THUGPRO_TriggerCarPlant): an inert invisible box in ours, on a car that carries its own collision and triggers"
         },
         {
           "kind": "node",
           "target": "TRG_Car_PathB_Car_2CVGrey01_carplant_collision",
-          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (#C653CCB8): an inert invisible box in ours, on a car that carries its own collision and triggers"
+          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (THUGPRO_TriggerCarPlant): an inert invisible box in ours, on a car that carries its own collision and triggers"
         },
         {
           "kind": "node",
           "target": "TRG_Car_PathC_Car_Police01_carplant_collision",
-          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (#C653CCB8): an inert invisible box in ours, on a car that carries its own collision and triggers"
+          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (THUGPRO_TriggerCarPlant): an inert invisible box in ours, on a car that carries its own collision and triggers"
         },
         {
           "kind": "node",
           "target": "TRG_Car_PathA_Car_2CVYellow01_carplant_collision",
-          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (#C653CCB8): an inert invisible box in ours, on a car that carries its own collision and triggers"
+          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (THUGPRO_TriggerCarPlant): an inert invisible box in ours, on a car that carries its own collision and triggers"
         },
         {
           "kind": "node",
           "target": "TRG_Car_PathA_Car_OldsBeige01_carplant_collision",
-          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (#C653CCB8): an inert invisible box in ours, on a car that carries its own collision and triggers"
+          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode\\CarPlantNode.mdl holds only triggers running what THUG2 hasn't (THUGPRO_TriggerCarPlant): an inert invisible box in ours, on a car that carries its own collision and triggers"
         },
         {
           "kind": "node",
           "target": "TRG_Car_PathD_Car_BigBus01_carplant_collision",
-          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode_Bus\\CarPlantNode_Bus.mdl holds only triggers running what THUG2 hasn't (#C653CCB8): an inert invisible box in ours, on a car that carries its own collision and triggers"
+          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode_Bus\\CarPlantNode_Bus.mdl holds only triggers running what THUG2 hasn't (THUGPRO_TriggerCarPlant): an inert invisible box in ours, on a car that carries its own collision and triggers"
         },
         {
           "kind": "node",
           "target": "TRG_Car_PathD_Car_BigBus02_carplant_collision",
-          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode_Bus\\CarPlantNode_Bus.mdl holds only triggers running what THUG2 hasn't (#C653CCB8): an inert invisible box in ours, on a car that carries its own collision and triggers"
+          "why": "a shadow Vehicle locked onto another object (Obj_LockToObject) whose model CarPlantNode_Bus\\CarPlantNode_Bus.mdl holds only triggers running what THUG2 hasn't (THUGPRO_TriggerCarPlant): an inert invisible box in ours, on a car that carries its own collision and triggers"
         },
         {
           "kind": "script",
@@ -10975,11 +11854,6 @@
           "kind": "script",
           "target": "TRG_Car_PathD_Car_BigBus02_carplant_collisionScript",
           "why": "the trigger script of left-out TRG_Car_PathD_Car_BigBus02_carplant_collision"
-        },
-        {
-          "kind": "script",
-          "target": "RIO_LEVEL_CHANGE_01",
-          "why": "calls what THUG2 hasn't: THUGPRO_SafeKill"
         },
         {
           "kind": "script",
@@ -11176,34 +12050,9 @@
           "why": "ours makes a script of this name itself (load_level_anims / <level>_setup / CTF flags)"
         },
         {
-          "kind": "node",
-          "target": "TRG_FireCannonsProximity01",
-          "why": "its trigger script TRG_FireCannonsProximity01Script uses left-out ALF_SI_FireCannons"
-        },
-        {
           "kind": "script",
-          "target": "TRG_FireCannonsProximity01Script",
-          "why": "uses left-out ALF_SI_FireCannons"
-        },
-        {
-          "kind": "script",
-          "target": "SI_LEVEL_CHANGE_01",
-          "why": "calls what THUG2 hasn't: THUGPRO_SafeKill"
-        },
-        {
-          "kind": "script",
-          "target": "ALF_SI_FireCannons",
-          "why": "calls what THUG2 hasn't: THUGPRO_SafeKill"
-        },
-        {
-          "kind": "script",
-          "target": "ALF_SI_BlowDoor",
-          "why": "calls what THUG2 hasn't: THUGPRO_SafeKill"
-        },
-        {
-          "kind": "script",
-          "target": "ALF_SI_CheckFlags",
-          "why": "calls what THUG2 hasn't: THUGPRO_SafeKill"
+          "target": "ALF_SI_FireCannonGrind",
+          "why": "calls what THUG2 hasn't: TP_DoFlash"
         }
       ],
       "tok": [
