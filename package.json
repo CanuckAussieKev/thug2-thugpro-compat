@@ -21,6 +21,10 @@
       "types": "./profile.ts",
       "default": "./profile.js"
     },
+    "./thugpro/online_levels.ts": {
+      "types": "./thugpro/online_levels.ts",
+      "default": "./thugpro/online_levels.js"
+    },
     "./thugpro_nodes.ts": {
       "types": "./thugpro_nodes.ts",
       "default": "./thugpro_nodes.js"
@@ -28,6 +32,7 @@
     "./package.json": "./package.json"
   },
   "commands": [
+    "thugpro/online_levels.ts",
     "thugpro/scripts_hash.ts"
   ],
   "scripts": {

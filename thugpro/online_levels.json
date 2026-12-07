@@ -1,0 +1,285 @@
+{
+  "_comment": "THUGPRO's online levels (README.md here: TP-R14). Written by `node thugpro/online_levels.ts --extract`, never by hand. Online a level is known only by its load script's checksum (THUG2's change level 0x46 / start info 0x33): the data overlay's level table marks a level of ours whose load script is here as one THUGPRO has (played online with THUG2 and THUGPRO players); any other level of ours is played online only when every player in the session has the same one.",
+  "thugpro_levels": {
+    "_register": "TP-R14",
+    "_source": "THUGPRO's installed data\\pre: qb\\thugpro\\thugpro_levelselect.qb's level_select_menu_level_info (entries with enabled set) whose load script qb\\game\\Levels.qb gives a level structure",
+    "levels": [
+      {
+        "load": "0xBDC6CDE2",
+        "text": "HOLLYWOOD"
+      },
+      {
+        "load": "0xD94DB0CB",
+        "text": "BEVERLY HILLS"
+      },
+      {
+        "load": "0x9B164B02",
+        "text": "DOWNTOWN"
+      },
+      {
+        "load": "0x9161E215",
+        "text": "EAST LA"
+      },
+      {
+        "load": "0xFAFE6754",
+        "text": "SANTA MONICA"
+      },
+      {
+        "load": "0x1BE4FE10",
+        "text": "OIL RIG"
+      },
+      {
+        "load": "0x9BBE4109",
+        "text": "VANS PARK"
+      },
+      {
+        "load": "0xBDC1A026",
+        "text": "CASINO"
+      },
+      {
+        "load": "0x77F66AA1",
+        "text": "SKATE RANCH"
+      },
+      {
+        "load": "0x0D1DF190",
+        "text": "THE RUINS"
+      },
+      {
+        "load": "0x14135EAC",
+        "text": "SANTA CRUZ"
+      },
+      {
+        "load": "0xE714AA9F",
+        "text": "KYOTO"
+      },
+      {
+        "load": "0x88772DD1",
+        "text": "ATLANTA"
+      },
+      {
+        "load": "0x55894059",
+        "text": "TRAINING"
+      },
+      {
+        "load": "0x2A179957",
+        "text": "BOSTON"
+      },
+      {
+        "load": "0xCDAFB450",
+        "text": "BARCELONA"
+      },
+      {
+        "load": "0xCAC27049",
+        "text": "BERLIN"
+      },
+      {
+        "load": "0xFC5833EE",
+        "text": "AUSTRALIA"
+      },
+      {
+        "load": "0x86A2D65B",
+        "text": "NEW ORLEANS"
+      },
+      {
+        "load": "0xF3AB73AB",
+        "text": "SKATOPIA"
+      },
+      {
+        "load": "0x991B5359",
+        "text": "PRO SKATER"
+      },
+      {
+        "load": "0xDAF9A383",
+        "text": "THE TRIANGLE"
+      },
+      {
+        "load": "0x071DBCEF",
+        "text": "COLLEGE"
+      },
+      {
+        "load": "0xF1D4F040",
+        "text": "SAN FRANCISCO"
+      },
+      {
+        "load": "0x08F50EB6",
+        "text": "ALCATRAZ"
+      },
+      {
+        "load": "0x50FEA41E",
+        "text": "KONA"
+      },
+      {
+        "load": "0x55B1B29B",
+        "text": "LONDON"
+      },
+      {
+        "load": "0x384D0BE7",
+        "text": "SHIPYARD"
+      },
+      {
+        "load": "0x3A1D5DCF",
+        "text": "ZOO"
+      },
+      {
+        "load": "0x549A5CB1",
+        "text": "CARNIVAL"
+      },
+      {
+        "load": "0x5C639275",
+        "text": "CHICAGO"
+      },
+      {
+        "load": "0xC077A1D3",
+        "text": "PRACTICE"
+      },
+      {
+        "load": "0xF6C822D4",
+        "text": "NEW JERSEY"
+      },
+      {
+        "load": "0x7276630A",
+        "text": "MANHATTAN"
+      },
+      {
+        "load": "0xD7720DE9",
+        "text": "TAMPA"
+      },
+      {
+        "load": "0xEE1C63CF",
+        "text": "SAN DIEGO"
+      },
+      {
+        "load": "0x399BD4E8",
+        "text": "HAWAII"
+      },
+      {
+        "load": "0x0D0F0229",
+        "text": "VANCOUVER"
+      },
+      {
+        "load": "0x09A44EC8",
+        "text": "SLAM CITY JAM"
+      },
+      {
+        "load": "0x9DB7727C",
+        "text": "MOSCOW"
+      },
+      {
+        "load": "0x4E9CE47E",
+        "text": "HOTTER THAN HELL"
+      },
+      {
+        "load": "0x0B099CDF",
+        "text": "FOUNDRY"
+      },
+      {
+        "load": "0xD4B48511",
+        "text": "CANADA"
+      },
+      {
+        "load": "0x6254ABF1",
+        "text": "RIO"
+      },
+      {
+        "load": "0xFB50E026",
+        "text": "SUBURBIA"
+      },
+      {
+        "load": "0x8C32C761",
+        "text": "AIRPORT"
+      },
+      {
+        "load": "0x90AD1F72",
+        "text": "SKATER ISLAND"
+      },
+      {
+        "load": "0x532C99DE",
+        "text": "LOS ANGELES"
+      },
+      {
+        "load": "0x37EEB4DC",
+        "text": "TOKYO"
+      },
+      {
+        "load": "0xF785FD72",
+        "text": "CRUISE SHIP"
+      },
+      {
+        "load": "0xEFA3CA68",
+        "text": "OIL RIG"
+      },
+      {
+        "load": "0x31A1CE60",
+        "text": "WAREHOUSE"
+      },
+      {
+        "load": "0x7078F66C",
+        "text": "SCHOOL"
+      },
+      {
+        "load": "0x270914A0",
+        "text": "THE MALL"
+      },
+      {
+        "load": "0xF7469E26",
+        "text": "SKATEPARK"
+      },
+      {
+        "load": "0x6674B278",
+        "text": "MINNEAPOLIS"
+      },
+      {
+        "load": "0x0C27CA5E",
+        "text": "DOWNHILL JAM"
+      },
+      {
+        "load": "0xDA9BBBE9",
+        "text": "BURNSIDE"
+      },
+      {
+        "load": "0x200F5038",
+        "text": "ROSWELL"
+      },
+      {
+        "load": "0xA7FF414B",
+        "text": "HANGAR"
+      },
+      {
+        "load": "0x8CA30405",
+        "text": "SCHOOL II"
+      },
+      {
+        "load": "0xD4B065E8",
+        "text": "MARSEILLE"
+      },
+      {
+        "load": "0x73BE7E94",
+        "text": "VENICE"
+      },
+      {
+        "load": "0xCC877C27",
+        "text": "PHILADELPHIA"
+      },
+      {
+        "load": "0xC3861475",
+        "text": "CITY CENTER"
+      },
+      {
+        "load": "0x7E76CCF1",
+        "text": "HIGH SCHOOL"
+      },
+      {
+        "load": "0x2349A9C0",
+        "text": "FUN PARK"
+      },
+      {
+        "load": "0x1A0E8BC5",
+        "text": "DOWNHILL"
+      },
+      {
+        "load": "0x869FB576",
+        "text": "ANDY'S ROOM"
+      }
+    ]
+  }
+}

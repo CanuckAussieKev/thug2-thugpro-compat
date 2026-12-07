@@ -27,6 +27,8 @@ translation of the network messages).
   and collision: THUG1's levels and THUG2's own.
 - `thugpro_nodes.ts` - reading node arrays for the comparisons with THUGPRO's levels.
 - `thugpro/scripts_hash.ts` - THUGPRO's scripts hash (TP-R12), checked against the decomp's constant.
+- `thugpro/online_levels.ts` - the levels THUGPRO plays online (TP-R14), read from its install into
+  `thugpro/online_levels.json`.
 
 ## Dependencies
 
@@ -57,9 +59,12 @@ listed is internal:
 - `hand_edits.ts` - the register's node / collision edits: `applyNodeEdits`, `applyColEdits`, `checkEdits`, the JSON
   value form (`encode` / `decode`).
 - `thugpro_nodes.ts` - node array helpers: `nodeArray`, `nameOf`, `position`, `maxDiff`, `TOLERANCE`, `compactJson`.
+- `thugpro/online_levels.ts` - THUGPRO's online levels (TP-R14): `thugproLevelLoads` (their load scripts' checksums;
+  none with `--compat none`), `readInstall`, `onlineLevels`, `OnlineLevel`.
 
 Commands (package.json's `commands`; importing a module never runs one): `thugpro/scripts_hash.ts` (`node
-thugpro/scripts_hash.ts [<THUGPRO folder>]`; in the decomp `node tools/pipeline/run.ts thugpro/scripts_hash.ts`).
+thugpro/scripts_hash.ts [<THUGPRO folder>]`; in the decomp `node tools/pipeline/run.ts thugpro/scripts_hash.ts`), `thugpro/online_levels.ts` (`node thugpro/online_levels.ts [--extract] [<THUGPRO
+folder>]`: checks the file against the install; `--extract` rewrites it, in a clone only).
 
 ## Using it
 
