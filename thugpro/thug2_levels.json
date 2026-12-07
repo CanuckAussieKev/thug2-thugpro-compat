@@ -1,5 +1,5 @@
 {
-  "_comment": "THUGPRO's changes to THUG2's own levels (TP-42 in README.md here; the user's decision 2026-10-21: compare THUG2's node data). Written by `node tools/pipeline/thug2_levels/thugpro_compare.ts --extract-thugpro`, never by hand except `enabled`: every entry is off until the user switches it on; `node tools/pipeline/thug2_levels/thugpro_apply.ts` (and make_menu_level.ts) apply the switched-on entries through the data overlay (levels\\<L>\\<L>.qb / .col.xbx / .scn.xbx / _scripts.qb, scripts\\game\\Levels.qb), made from the user's THUG2 files - never the game's files. class: parity (online play with THUGPRO players: spawns, crowns, CTF, rails, kill zones, collision players touch, graffiti objects), visible (seen differently, nothing to stand on: gaps, vehicles, loose objects), single_player, cosmetic, none. `scripts` / `replace_scripts` / `geometry`: THUGPRO's own items BY REFERENCE (archive entry and CRC-32; read from the THUGPRO install when applied, never stored here). `edits`: thug2-thug1-level-converter/thug1_levels/hand_edits.ts's form (names, {float}, {vector}, {string}).",
+  "_comment": "THUGPRO's changes to THUG2's own levels (TP-42 in README.md here; the user's decision 2026-10-21: compare THUG2's node data). Written by `node tools/pipeline/thug2_levels/thugpro_compare.ts --extract-thugpro`, never by hand except `enabled`: every applicable entry is on by default (THUGPRO compatibility wins over vanilla THUG2); `node tools/pipeline/thug2_levels/thugpro_apply.ts` (and make_menu_level.ts) apply the switched-on entries through the data overlay (levels\\<L>\\<L>.qb / .col.xbx / .scn.xbx / _scripts.qb, scripts\\game\\Levels.qb), made from the user's THUG2 files - never the game's files. class: parity (online play with THUGPRO players: spawns, crowns, CTF, rails, kill zones, collision players touch, graffiti objects), visible (seen differently, nothing to stand on: gaps, vehicles, loose objects), single_player, cosmetic, none. `scripts` / `replace_scripts` / `geometry`: THUGPRO's own items BY REFERENCE (archive entry and CRC-32; read from the THUGPRO install when applied, never stored here). `edits`: thug2-thugpro-compat/hand_edits.ts's form (names, {float}, {vector}, {string}).",
   "_register": "TP-42",
   "_source": "THUGPRO's installed data\\pre (thugpro_qb.prx's Levels.qb: per level its node array qb=, level_qb=, more_level_qbs, thugpro_col_pre / thugpro_scn_pre; thugpro_dynamic.qb's <L>_LevelChanges) against THUG2's Data\\pre (<L>_scripts.prx, <L>col.prx, <L>scn.prx, qb_scripts.prx's Levels.qb)",
   "levels": {
@@ -26,9 +26,9 @@
           "kind": "level_option",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
-          "description": "THUGPRO's host option \"(no menu item)\" (SERVER_LEVEL_CHANGE_01_ON): TR_LEVEL_CHANGE_01 off after loading, THUGPRO's state unless the host switches it (creates / kills collision nodes)",
+          "description": "THUGPRO's host option \"Half Pipe Ends Fix\" (SERVER_LEVEL_CHANGE_01_ON): TR_LEVEL_CHANGE_01 off after loading, THUGPRO's state unless the host switches it (creates / kills collision nodes)",
           "scripts": [
             {
               "name": "THUGPRO_ForceCreate",
@@ -44,6 +44,13 @@
               "name": "TR_LEVEL_CHANGE_01",
               "from": "thugpro_tr.prx: levels\\TR\\thugpro\\TR.qb",
               "crc": 225077582
+            }
+          ],
+          "option_items": [
+            {
+              "name": "TR_option_items",
+              "from": "thugpro_tr.prx: levels\\TR\\thugpro\\TR.qb",
+              "crc": 2955186708
             }
           ],
           "level_setup": {
@@ -62,7 +69,7 @@
           "kind": "scripts_changed",
           "what": "scripts",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "TR's level scripts as THUGPRO's files have them (thugpro_tr.prx: levels\\TR\\thugpro\\TR.qb): 6 scripts changed / added: TRG_RodneySkate_01Script, TRG_MikeSkate_01Script, TRG_BobSkate_01Script, TRG_EricSkate_01Script, TRG_BamSkate_01Script, TRG_MuskaSkate_01Script",
           "replace_scripts": [
@@ -105,7 +112,7 @@
           "kind": "geometry_added",
           "what": "collision",
           "class": "none",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "SkWare_Main_8a_QP: a piece THUGPRO added to TR (collision 17 faces, its scene sector, its node) - THUGPRO's own geometry, by reference from its install; not created at start - only TR_LEVEL_CHANGE_01 makes it (a host option, off after loading): the same as THUG2's until a host switches it on",
           "nodes": ["SkWare_Main_8a_QP"],
@@ -140,8 +147,8 @@
           "kind": "collision_objects_removed",
           "what": "collision",
           "class": "none",
-          "enabled": false,
-          "applicable": false,
+          "enabled": true,
+          "applicable": true,
           "description": "TR's collision as THUGPRO's (TRcol_thugpro.prx: levels\\TR\\TR.col.xbx): 44 objects, 0 faces - TRG_SFX_TrigBox_WarehouseHum_01 (0 faces), TRG_SFX_SOB_LightHum_01 (0 faces), TRG_SFX_Ghost_PipeBust01 (0 faces), TRG_SFX_TrigBox_TR_Reverb01 (0 faces), TRG_SFX_TrigBox_Drips_01 (0 faces) (+39 more) - empty objects: no effect",
           "nodes": [
             "TRG_SFX_TrigBox_WarehouseHum_01",
@@ -188,7 +195,187 @@
             "TRG_SFX_Ghost_SwitchBreak",
             "TRG_SFX_TrigBox_SwitchBreakElectric",
             "TRG_SFX_SOB_SwitchBreakElectric"
-          ]
+          ],
+          "edits": {
+            "collision_removed": {
+              "TRG_SFX_TrigBox_WarehouseHum_01": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_LightHum_01": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust01": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_TrigBox_TR_Reverb01": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_TrigBox_Drips_01": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_TrigBox_Drips_02": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_TrigBox_WarehouseHum_02": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_LightHum_02": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust02": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust03": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust04": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust05": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust06": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust07": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust08": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust09": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust10": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust11": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust12": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust13": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust14": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust15": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust16": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust17": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust18": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_PipeBust19": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_Airplane_By_01": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_TrigBox_BustedPipe": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_BustedPipe": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_TrigBox_TrashFire01": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_TrashFire01": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_Drip01": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_Drip02": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_Drip03": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_Drip04": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_Drip05": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_Drip06": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_Drip07": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_Drip08": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_TrigBox_ArcadeMachine": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_Arcade_Game": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_Ghost_SwitchBreak": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_TrigBox_SwitchBreakElectric": {
+                "faces": 0,
+                "remove": "all"
+              },
+              "TRG_SFX_SOB_SwitchBreakElectric": {
+                "faces": 0,
+                "remove": "all"
+              }
+            }
+          }
         },
         {
           "id": "T2-TR-6",
@@ -224,7 +411,7 @@
           "kind": "level_option",
           "what": "collision+rails",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "THUGPRO's host option \"Construction Site Ramps\" (SERVER_LEVEL_CHANGE_01_ON, net_only): bo_LEVEL_CHANGE_01 off after loading, THUGPRO's state unless the host switches it (creates / kills collision, rails nodes)",
           "scripts": [
@@ -232,6 +419,13 @@
               "name": "bo_LEVEL_CHANGE_01",
               "from": "thugpro_bo.prx: levels\\bo\\bo_thugpro.qb",
               "crc": 197611357
+            }
+          ],
+          "option_items": [
+            {
+              "name": "BO_option_items",
+              "from": "thugpro_bo.prx: levels\\bo\\bo_thugpro.qb",
+              "crc": 3864734146
             }
           ],
           "level_setup": {
@@ -250,7 +444,7 @@
           "kind": "level_option",
           "what": "level_option",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "THUGPRO's host option \"(no menu item)\" (SERVER_LEVEL_CHANGE_02_ON): bo_LEVEL_CHANGE_02 off after loading, THUGPRO's state unless the host switches it",
           "scripts": [
@@ -276,7 +470,7 @@
           "kind": "scripts_changed",
           "what": "scripts",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BO's level scripts as THUGPRO's files have them (thugpro_bo.prx: levels\\BO\\thugpro\\BO.qb): 64 scripts changed / added: JG_CY_Ivy01Script, JG_CY_Ivy02Script, JG_Per_PeriphRoadScript, BO_Gov_periph1Script, JG_CO_SubShadow01Script, BO_Hospital_Street_lines_01Script, BO_Hospital_Crosswalk_lines_02Script, JG_CO_SubShadow02Script (+56 more)",
           "replace_scripts": [
@@ -601,7 +795,43 @@
               "crc": 2925075353
             }
           ],
-          "scripts": []
+          "scripts": [
+            {
+              "name": "THUGPRO_Skater_BoardOnFire",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 3287066876
+            },
+            {
+              "name": "TP_FireParticlesOff",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 2051179156
+            },
+            {
+              "name": "TP_FireParticlesOn",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 3990859911
+            },
+            {
+              "name": "TP_SFX_Skater_Ignite",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 1218049486
+            },
+            {
+              "name": "TP_SFX_Skater_Put_Out_Fire",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 3351672700
+            },
+            {
+              "name": "TP_SmokeParticlesOff",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 629439950
+            },
+            {
+              "name": "TP_SmokeParticlesOn",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 218923680
+            }
+          ]
         },
         {
           "id": "T2-BO-5",
@@ -609,7 +839,7 @@
           "kind": "nodes_added",
           "what": "rails",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BO's node array as THUGPRO's: 6 rails nodes, added (RailNode): TP_BO_Office03_Ledge_Rail_0 (added (RailNode)), TP_BO_Office03_Ledge_Rail_1 (added (RailNode)), TP_BO_Office03_Ledge_Rail_2 (added (RailNode)), TP_BO_Office03_Ledge_Rail_3 (added (RailNode)) (+2 more)",
           "nodes": [
@@ -710,7 +940,7 @@
           "kind": "net_presence",
           "what": "effects",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BO's node array as THUGPRO's: 4 effects nodes, AbsentInNetGames taken off: FireA_Smoke01 (AbsentInNetGames taken off), FireB01 (AbsentInNetGames taken off), ParticleBox_Fire03A (AbsentInNetGames taken off), FireA01 (AbsentInNetGames taken off)",
           "nodes": ["FireA_Smoke01", "FireB01", "ParticleBox_Fire03A", "FireA01"],
@@ -726,7 +956,7 @@
           "kind": "net_presence",
           "what": "sounds",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BO's node array as THUGPRO's: 1 sounds nodes, AbsentInNetGames taken off: TRG_SFX_TrigBox_TrashCanFire01 (AbsentInNetGames taken off)",
           "nodes": ["TRG_SFX_TrigBox_TrashCanFire01"],
@@ -742,7 +972,7 @@
           "kind": "node_values",
           "what": "kill_zones",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BO's node array as THUGPRO's: 1 kill_zones nodes, TriggerScript: BO_Office03 (TriggerScript: BO_Office03Script -> (none))",
           "nodes": ["BO_Office03"],
@@ -760,7 +990,7 @@
           "kind": "node_values",
           "what": "vehicles",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BO's node array as THUGPRO's: 2 vehicles nodes, SuspendDistance / lod_dist1 / lod_dist2: TRG_Car_Street_CC03 (SuspendDistance: 0 -> (none)), TRG_Car_Street_CC03 (lod_dist1: 300 -> (none)), TRG_Car_Street_CC03 (lod_dist2: 350 -> (none)), TRG_Car_Street_CC04 (SuspendDistance: 10000 -> (none)) (+2 more)",
           "nodes": ["TRG_Car_Street_CC03", "TRG_Car_Street_CC04"],
@@ -803,7 +1033,7 @@
           "kind": "level_structure",
           "what": "collision+rails",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "Level_BA's setup_script BA_Setup -> THUGPRO's thugpro_BA_Setup (it creates / kills collision, rails nodes)",
           "scripts": [
@@ -863,7 +1093,7 @@
           "kind": "level_option",
           "what": "collision+kill_zones",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "THUGPRO's host option \"Bull Wreckage\" (SERVER_LEVEL_CHANGE_01_ON, net_only): BA_LEVEL_CHANGE_01 off after loading, THUGPRO's state unless the host switches it (creates / kills collision, kill_zones nodes)",
           "scripts": [
@@ -893,6 +1123,13 @@
               "crc": 1918787587
             }
           ],
+          "option_items": [
+            {
+              "name": "BA_option_items",
+              "from": "thugpro_ba.prx: levels\\ba\\ba_thugpro.qb",
+              "crc": 1714969089
+            }
+          ],
           "level_setup": {
             "options": [
               {
@@ -909,7 +1146,7 @@
           "kind": "trigger_scripts",
           "what": "kill_zones",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BA_LevelChanges: trigger scripts of 23 nodes replaced by THUGPRO's - touching them kills the skater (sk3_killskater): BA_BullBefore_TRGP_Truck -> thugpro_BA_BullBefore_TRGP_TruckScript, BA_MACBARoof -> thugpro_BA_MACBARoofScript, TRGP_BA_Kill01 -> thugpro_TRGP_BA_Kill01Script, TRGP_BA_Kill02 -> thugpro_TRGP_BA_Kill02Script, TRGP_BA_Kill03 -> thugpro_TRGP_BA_Kill03Script, TRGP_BA_Kill04 -> thugpro_TRGP_BA_Kill04Script (+17 more)",
           "nodes": [
@@ -1139,7 +1376,7 @@
           "kind": "scripts_changed",
           "what": "gaps",
           "class": "visible",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BA's level scripts as THUGPRO's files have them (thugpro_ba.prx: levels\\BA\\thugpro\\BA.qb): 3 scripts changed / added: TRG_BA_BullAfter_BullScript, TRG_BA_Rail668Script, TRG_BA_Rail1350Script",
           "replace_scripts": [
@@ -1159,7 +1396,18 @@
               "crc": 2184563406
             }
           ],
-          "scripts": []
+          "scripts": [
+            {
+              "name": "thugpro_BA_Bull",
+              "from": "thugpro_ba.prx: levels\\ba\\ba_thugpro.qb",
+              "crc": 366454801
+            },
+            {
+              "name": "thugpro_BA_Gap_BridgeEvent",
+              "from": "thugpro_ba.prx: levels\\ba\\ba_thugpro.qb",
+              "crc": 3101319634
+            }
+          ]
         },
         {
           "id": "T2-BA-6",
@@ -1167,7 +1415,7 @@
           "kind": "scripts_changed",
           "what": "scripts",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BA's level scripts as THUGPRO's files have them (thugpro_ba.prx: levels\\BA\\thugpro\\BA.qb): 77 scripts changed / added: TRG_BA_Restart_BridgePassableScript, TRG_BA_Restart_BridgeImpassableScript, TRG_BA_Restart_BullAfterScript, TRG_BA_Restart_BullBefore_SmokeStackScript, TRG_BA_BullBefore_Bull01Script, TRG_BA_Bull_BullDuring_OutOfTruckScript, TRG_BA_Bull_BullDuring_HospitalScript, TRG_BA_Bull_BullDuring_SantsBenchScript (+69 more)",
           "replace_scripts": [
@@ -1557,7 +1805,48 @@
               "crc": 1645932027
             }
           ],
-          "scripts": []
+          "scripts": [
+            {
+              "name": "thugpro_BA_Bull_Idle",
+              "from": "thugpro_ba.prx: levels\\ba\\ba_thugpro.qb",
+              "crc": 3423629557
+            },
+            {
+              "name": "THUGPRO_Skater_BoardOnFire",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 3287066876
+            },
+            {
+              "name": "TP_FireParticlesOff",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 2051179156
+            },
+            {
+              "name": "TP_FireParticlesOn",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 3990859911
+            },
+            {
+              "name": "TP_SFX_Skater_Ignite",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 1218049486
+            },
+            {
+              "name": "TP_SFX_Skater_Put_Out_Fire",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 3351672700
+            },
+            {
+              "name": "TP_SmokeParticlesOff",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 629439950
+            },
+            {
+              "name": "TP_SmokeParticlesOn",
+              "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
+              "crc": 218923680
+            }
+          ]
         },
         {
           "id": "T2-BA-7",
@@ -1565,7 +1854,7 @@
           "kind": "net_presence",
           "what": "rails",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BA's node array as THUGPRO's: 1 rails nodes, AbsentInNetGames taken off: TRG_BA_SE_Climb_Boat_Wire01 (AbsentInNetGames taken off)",
           "nodes": ["TRG_BA_SE_Climb_Boat_Wire01"],
@@ -1581,7 +1870,7 @@
           "kind": "net_presence",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BA's node array as THUGPRO's: 6 collision nodes, AbsentInNetGames taken off: TRGP_SE_Tele02 (AbsentInNetGames taken off), TRGP_SE_Tele04 (AbsentInNetGames taken off), BA_SE_fountains01 (AbsentInNetGames taken off), BA_SE_fountains02 (AbsentInNetGames taken off) (+2 more)",
           "nodes": [
@@ -1611,7 +1900,7 @@
           "kind": "net_presence",
           "what": "vehicles",
           "class": "visible",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BA's node array as THUGPRO's: 1 vehicles nodes, AbsentInNetGames taken off: TRG_BA_Bridge_Boat01 (AbsentInNetGames taken off)",
           "nodes": ["TRG_BA_Bridge_Boat01"],
@@ -1627,7 +1916,7 @@
           "kind": "net_presence",
           "what": "scenery",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BA's node array as THUGPRO's: 14 scenery nodes, AbsentInNetGames taken off: trg_bouncy_patio_75_shadow (AbsentInNetGames taken off), BA_NEW_Bouncy_Table03_shadow (AbsentInNetGames taken off), BA_new_Bouncy_Chair05_shadow (AbsentInNetGames taken off), BA_new_Bouncy_Chair06_shadow (AbsentInNetGames taken off) (+10 more)",
           "nodes": [
@@ -1673,7 +1962,7 @@
           "kind": "net_presence",
           "what": "effects",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BA's node array as THUGPRO's: 1 effects nodes, AbsentInNetGames taken off: BA_BullAfter_Car_Fire02_Start (AbsentInNetGames taken off)",
           "nodes": ["BA_BullAfter_Car_Fire02_Start"],
@@ -1689,7 +1978,7 @@
           "kind": "net_presence",
           "what": "sounds",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BA's node array as THUGPRO's: 2 sounds nodes, AbsentInNetGames taken off: TRG_SFX_TrigBox_CarFire (AbsentInNetGames taken off), TRG_SFX_TrigBox_ShipStuck01 (AbsentInNetGames taken off)",
           "nodes": ["TRG_SFX_TrigBox_CarFire", "TRG_SFX_TrigBox_ShipStuck01"],
@@ -1705,7 +1994,7 @@
           "kind": "node_values",
           "what": "objects",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "BA's node array as THUGPRO's: 1 objects nodes, Target taken off: TRG_BA_BullBefore_Door_Trigger (Target taken off)",
           "nodes": ["TRG_BA_BullBefore_Door_Trigger"],
@@ -1750,7 +2039,7 @@
           "kind": "level_option",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "THUGPRO's host option \"Train LevelEvent\" (SERVER_LEVEL_CHANGE_01_ON, net_only): be_LEVEL_CHANGE_01 off after loading, THUGPRO's state unless the host switches it (creates / kills collision nodes)",
           "scripts": [
@@ -1758,6 +2047,13 @@
               "name": "be_LEVEL_CHANGE_01",
               "from": "thugpro_be.prx: levels\\be\\be_thugpro.qb",
               "crc": 2572674327
+            }
+          ],
+          "option_items": [
+            {
+              "name": "BE_option_items",
+              "from": "thugpro_be.prx: levels\\be\\be_thugpro.qb",
+              "crc": 2472421376
             }
           ],
           "level_setup": {
@@ -1776,7 +2072,7 @@
           "kind": "level_option",
           "what": "level_option",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "THUGPRO's host option \"Thunderstorm\" (SERVER_LEVEL_CHANGE_02_ON): BE_LEVEL_CHANGE_02 off after loading, THUGPRO's state unless the host switches it",
           "scripts": [
@@ -1799,6 +2095,13 @@
               "name": "THUGPRO_BE_ThunderStormStart",
               "from": "thugpro_be.prx: levels\\be\\be_thugpro.qb",
               "crc": 4191000762
+            }
+          ],
+          "option_items": [
+            {
+              "name": "BE_option_items",
+              "from": "thugpro_be.prx: levels\\be\\be_thugpro.qb",
+              "crc": 2472421376
             }
           ],
           "level_setup": {
@@ -1835,7 +2138,7 @@
           "kind": "level_structure",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "Level_AU's setup_script AU_Setup -> THUGPRO's AU_thugpro_Setup (it creates / kills collision nodes)",
           "scripts": [
@@ -1870,7 +2173,7 @@
           "kind": "scripts_changed",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's level scripts as THUGPRO's files have them (thugpro_au.prx: levels\\AU\\thugpro\\AU.qb): 6 scripts changed / added: AU_thugpro_Setup (new), AU_thugpro_Initializer (new), TRG_PostEvent_A_CraneGrind04Script, TRG_PostEvent_A_CraneGrind01Script, TRG_56Script, TRG_57Script - they create / kill collision nodes",
           "replace_scripts": [
@@ -1913,7 +2216,7 @@
           "kind": "nodes_added",
           "what": "rails",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 4 rails nodes, added (RailNode): ed_rail_0_0 (added (RailNode)), ed_rail_0_1 (added (RailNode)), ed_rail_1_0 (added (RailNode)), ed_rail_1_1 (added (RailNode))",
           "nodes": ["ed_rail_0_0", "ed_rail_0_1", "ed_rail_1_0", "ed_rail_1_1"],
@@ -1980,7 +2283,7 @@
           "kind": "net_presence",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 37 collision nodes, AbsentInNetGames taken off: TRGP_Warp_Alley01 (AbsentInNetGames taken off), TRGP_Warp_Secret02 (AbsentInNetGames taken off), TRGP_Warp_Secret01 (AbsentInNetGames taken off), TRGP_Warp_Secret03 (AbsentInNetGames taken off) (+33 more)",
           "nodes": [
@@ -2072,7 +2375,7 @@
           "kind": "net_presence",
           "what": "rails",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 131 rails nodes, AbsentInNetGames taken off: TRG_L_Secret01 (AbsentInNetGames taken off), TRG_L_Secret02 (AbsentInNetGames taken off), TRG_L_Secret03 (AbsentInNetGames taken off), TRG_L_Secret04 (AbsentInNetGames taken off) (+127 more)",
           "nodes": [
@@ -2352,7 +2655,7 @@
           "kind": "net_presence",
           "what": "scenery",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 86 scenery nodes, AbsentInNetGames taken off: NightOn_01_Lampglow01 (AbsentInNetGames taken off), NightOn_01_Lampglow02 (AbsentInNetGames taken off), NightOn_01_Lampglow04 (AbsentInNetGames taken off), NightOn_01_Lampglow06 (AbsentInNetGames taken off) (+82 more)",
           "nodes": [
@@ -2542,7 +2845,7 @@
           "kind": "net_presence",
           "what": "lights",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 61 lights nodes, AbsentInNetGames taken off: TRG_Night_LevelLight_01_Lamp49 (AbsentInNetGames taken off), TRG_Night_LevelLight_01_Lamp50 (AbsentInNetGames taken off), TRG_Night_LevelLight_01_Lamp51 (AbsentInNetGames taken off), TRG_Night_LevelLight_01_Lamp52 (AbsentInNetGames taken off) (+57 more)",
           "nodes": [
@@ -2682,7 +2985,7 @@
           "kind": "net_presence",
           "what": "restarts",
           "class": "none",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 2 restarts nodes, AbsentInNetGames taken off: TRG_Restart_Secret01 (AbsentInNetGames taken off), TRG_Restart_Secret02 (AbsentInNetGames taken off)",
           "nodes": ["TRG_Restart_Secret01", "TRG_Restart_Secret02"],
@@ -2698,7 +3001,7 @@
           "kind": "created_at_start",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 2 collision nodes, CreatedAtStart taken off: Geo_PreEvent_A_InvColl01 (CreatedAtStart taken off), Geo_PreEvent_A_Wall01 (CreatedAtStart taken off)",
           "nodes": ["Geo_PreEvent_A_InvColl01", "Geo_PreEvent_A_Wall01"],
@@ -2714,7 +3017,7 @@
           "kind": "created_at_start",
           "what": "scenery",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 3 scenery nodes, CreatedAtStart taken off: Geo_TrashBin02_Shadow (CreatedAtStart taken off), Geo_TrashBin01_Shadow (CreatedAtStart taken off), Geo_PreEvent_A_Wall02 (CreatedAtStart taken off)",
           "nodes": ["Geo_TrashBin02_Shadow", "Geo_TrashBin01_Shadow", "Geo_PreEvent_A_Wall02"],
@@ -2730,7 +3033,7 @@
           "kind": "node_values",
           "what": "graffiti",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 10 graffiti nodes, TrickObject added / Cluster: TRG_PostEvent_A_Planters01 (TrickObject added), TRG_PostEvent_A_Planters01 (Cluster: (none) -> object202), TRG_PostEvent_A_Planters02 (TrickObject added), TRG_PostEvent_A_Planters02 (Cluster: (none) -> object202) (+14 more)",
           "nodes": [
@@ -2794,7 +3097,7 @@
           "kind": "node_values",
           "what": "rails",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 1 rails nodes, TriggerScript: TRG_PreEvent_A_Hydrant01 (TriggerScript: TRG_PreEvent_A_Hydrant01Script -> (none))",
           "nodes": ["TRG_PreEvent_A_Hydrant01"],
@@ -2854,7 +3157,7 @@
           "kind": "level_option",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "THUGPRO's host option \"Ramp Boards\" (SERVER_LEVEL_CHANGE_01_ON, inverted): ST_LEVEL_CHANGE_01 off after loading, THUGPRO's state unless the host switches it (creates / kills collision nodes)",
           "scripts": [
@@ -2862,6 +3165,13 @@
               "name": "ST_LEVEL_CHANGE_01",
               "from": "thugpro_st.prx: levels\\st\\st_thugpro.qb",
               "crc": 3590135498
+            }
+          ],
+          "option_items": [
+            {
+              "name": "ST_option_items",
+              "from": "thugpro_st.prx: levels\\st\\st_thugpro.qb",
+              "crc": 2501373921
             }
           ],
           "level_setup": {
@@ -2928,7 +3238,7 @@
           "kind": "killed",
           "what": "rails",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "SC_LevelChanges: THUGPRO kills 2 nodes after loading (rails): TRG_615, TRG_550 - applied as CreatedAtStart taken off",
           "nodes": ["TRG_615", "TRG_550"],
@@ -2944,7 +3254,7 @@
           "kind": "collision_faces_removed",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "SC's collision as THUGPRO's (sccol_thugpro.prx: levels\\SC\\SC.col.xbx): 26 objects, 390 faces - DivePlat03 (7 of 20 faces taken out, all backs of two-sided faces), School_OuterWall15 (1 of 23 faces taken out), LightPole14 (2 of 10 faces taken out, all backs of two-sided faces), LightPole19 (6 of 30 faces taken out, all backs of two-sided faces), SchoolRoofLip04 (3 of 15 faces taken out) (+21 more)",
           "nodes": [
@@ -3365,7 +3675,7 @@
           "kind": "collision_faces_removed",
           "what": "collision",
           "class": "visible",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "SC's collision as THUGPRO's (sccol_thugpro.prx: levels\\SC\\SC.col.xbx): 4 objects, 10 faces - skylight02 (4 of 18 faces taken out, all backs of two-sided faces, trigger faces only), skylight08 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), Skylight09 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), Skylight001 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only)",
           "nodes": ["skylight02", "skylight08", "Skylight09", "Skylight001"],
@@ -3396,7 +3706,7 @@
           "kind": "collision_face_flags",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "SC's collision as THUGPRO's (sccol_thugpro.prx: levels\\SC\\SC.col.xbx): 17 objects, 188 faces - School_Other_Building07 (+ wallride 11), Fence13 (+ wallride 13), Fence08 (+ wallride 7), School_Gym_QuarterPipe04 (+ wallride 16), Fence15 (+ wallride 2) (+12 more)",
           "nodes": [
@@ -3581,7 +3891,7 @@
           "kind": "killed",
           "what": "rails",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "PH_LevelChanges: THUGPRO kills 4 nodes after loading (rails): TRG_Pillar_Natas03, TRG_Pillar_Natas04, TRG_Pillar_Natas06, TRG_Pillar_Natas07 - applied as CreatedAtStart taken off",
           "nodes": ["TRG_Pillar_Natas03", "TRG_Pillar_Natas04", "TRG_Pillar_Natas06", "TRG_Pillar_Natas07"],
@@ -3624,7 +3934,7 @@
           "kind": "collision_faces_removed",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "DJ's collision as THUGPRO's (djcol_thugpro.prx: levels\\DJ\\DJ.col.xbx): 10 objects, 46 faces - Jam_Generator03 (2 of 8 faces taken out, all backs of two-sided faces), Jam_Generator01 (2 of 8 faces taken out, all backs of two-sided faces), Jam_Sign02 (4 of 34 faces taken out, all backs of two-sided faces), twoPEnd_15Jam_Generator06 (2 of 8 faces taken out, all backs of two-sided faces), Jam_Sign10 (8 of 30 faces taken out, all backs of two-sided faces) (+5 more)",
           "nodes": [
@@ -3690,7 +4000,7 @@
           "kind": "collision_faces_removed",
           "what": "collision",
           "class": "visible",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "DJ's collision as THUGPRO's (djcol_thugpro.prx: levels\\DJ\\DJ.col.xbx): 1 objects, 2 faces - spray_03 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only)",
           "nodes": ["spray_03"],
@@ -3709,7 +4019,7 @@
           "kind": "collision_face_flags",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "DJ's collision as THUGPRO's (djcol_thugpro.prx: levels\\DJ\\DJ.col.xbx): 8 objects, 106 faces - Jam_Canyon_Wall27 (+ wallride 12), Jam_Quarter_Pipe18 (+ wallride 16), Jam_Canyon_Wall40 (+ wallride 1), Jam_Quarter_Pipe05 (+ wallride 14), Jam_Quarter_Pipe12 (+ wallride 12) (+3 more)",
           "nodes": [
@@ -3840,7 +4150,7 @@
           "kind": "scripts_changed",
           "what": "collision+rails",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "LA's level scripts as THUGPRO's files have them (thugpro_la.prx: levels\\LA\\thugpro\\LA.qb, thugpro_la.prx: levels\\LA\\thugpro\\LA_scripts.qb): 21 scripts changed / added: TRGP_CarFall_E01Script, TRGP_CarFall_E03Script, LA_Main_Initializer, LA_Goals, LA_LowCarb, LA_combo_check, LA_incombo, AP_circlebench (+13 more) - they create / kill collision, rails nodes",
           "replace_scripts": [
@@ -3958,7 +4268,7 @@
           "kind": "scripts_changed",
           "what": "gaps",
           "class": "visible",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "LA's level scripts as THUGPRO's files have them (thugpro_la.prx: levels\\LA\\thugpro\\LA.qb, thugpro_la.prx: levels\\LA\\thugpro\\LA_scripts.qb): 5 scripts changed / added: LA_AndyManualS, LA_AndyManualE, LA_Gap_NG_End, LA_Gap_SG_End, LA_Gap_EG_End - they create / kill collision, rails nodes",
           "replace_scripts": [
@@ -3996,7 +4306,7 @@
           "kind": "net_presence",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "LA's node array as THUGPRO's: 1 collision nodes, AbsentInNetGames added: TRGP_CarFall_E03 (AbsentInNetGames added)",
           "nodes": ["TRGP_CarFall_E03"],
@@ -4012,7 +4322,7 @@
           "kind": "node_values",
           "what": "vehicles",
           "class": "visible",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "LA's node array as THUGPRO's: 1 vehicles nodes, pos: TRG_Veh72 (pos: (-2082.59619140625, -542.9631958007812, 4962.2109375) -> (-2082.59619140625, -419.9788818359375, 4962.2109375))",
           "nodes": ["TRG_Veh72"],
@@ -4032,7 +4342,7 @@
           "kind": "node_values",
           "what": "vehicles",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "LA's node array as THUGPRO's: 4 vehicles nodes, SuspendDistance: TRG_Veh43 (SuspendDistance: 0 -> 10000), TRG_Veh70 (SuspendDistance: 0 -> 10000), TRG_Veh72 (SuspendDistance: 0 -> 10000), TRG_Veh74 (SuspendDistance: 0 -> 10000)",
           "nodes": ["TRG_Veh43", "TRG_Veh70", "TRG_Veh72", "TRG_Veh74"],
@@ -4074,7 +4384,7 @@
           "kind": "trigger_scripts",
           "what": "triggers",
           "class": "cosmetic",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "CA_LevelChanges: trigger scripts of 1 nodes replaced by THUGPRO's: TRG_Conc_Park_Rail891 -> TRG_Conc_Park_Rail891Script_thugpro",
           "nodes": ["TRG_Conc_Park_Rail891"],
@@ -4117,7 +4427,7 @@
           "kind": "collision_faces_removed",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AP's collision as THUGPRO's (APcol_thugpro.prx: levels\\AP\\AP.col.xbx): 34 objects, 245 faces - StartMidArea_085 (10 of 325 faces taken out, all backs of two-sided faces), StartMidArea_128 (24 of 108 faces taken out, all backs of two-sided faces), MidArea_011 (8 of 28 faces taken out, all backs of two-sided faces), StartMidArea_025 (6 of 128 faces taken out, all backs of two-sided faces), MidReflec_27 (6 of 134 faces taken out, all backs of two-sided faces) (+29 more)",
           "nodes": [
@@ -4357,7 +4667,7 @@
           "kind": "collision_faces_removed",
           "what": "collision",
           "class": "visible",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AP's collision as THUGPRO's (APcol_thugpro.prx: levels\\AP\\AP.col.xbx): 26 objects, 53 faces - TRGP_Gap_FuckPolice01 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_Gap_FuckPolice02 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_GrindTheDish05 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_GrindTheDish06 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_GrindTheDish07 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only) (+21 more)",
           "nodes": [
@@ -4503,7 +4813,7 @@
           "kind": "collision_face_flags",
           "what": "collision",
           "class": "parity",
-          "enabled": false,
+          "enabled": true,
           "applicable": true,
           "description": "AP's collision as THUGPRO's (APcol_thugpro.prx: levels\\AP\\AP.col.xbx): 7 objects, 617 faces - StartArea_62 (+ wallride 8), StartArea_shine06 (+ wallride 20), StartArea778 (+ wallride 449), StartMidArea_02 (+ wallride 11), StartMidArea_06 (+ wallride 12) (+2 more)",
           "nodes": [
