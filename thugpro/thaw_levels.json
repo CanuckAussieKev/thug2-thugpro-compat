@@ -70951,5 +70951,11 @@
         }
       }
     }
+  },
+  "goal_scripts": {
+    "_register": "TP-73",
+    "_note": "THUGPRO's goal scripts by reference (thugpro_goals.ts): the level's goals_script as THUGPRO's Levels.qb names it, the level scripts it reaches that ours doesn't define and THUGPRO's global scripts / values they need that THUG2 hasn't, read from the user's THUGPRO install when converting. engine_only: commands THUGPRO's DLL adds (a goal script calling one is left out) - none of the shared levels' goal scripts calls one (round TPGOALS).",
+    "enabled": true,
+    "engine_only": []
   }
 }
