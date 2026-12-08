@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checksum, Name, Struct } from "thug2-level-converter-core/level_port/qb.ts";
-import { applyKills, type ThugproKills } from "./thugpro_kills.ts";
+import { applyKills, type Carried, carriedText, leaveOut, scriptBlocks, type ThugproKills } from "./thugpro_kills.ts";
 
 const n = (t: string) => new Name(checksum(t));
 function restart(name: string): Struct {
@@ -129,23 +129,71 @@ test("TP-76 leaves ours where it does what THUGPRO's does; NoMessage, DeathSound
     );
 });
 
-test("TP-76 doesn't empty ours where THUGPRO's script does something else instead of killing (round TPRULES)", () => {
+test("TP-76: a THUGPRO script with no kill that does something else becomes it - never emptied, never kept as our kill (round TPRULES)", () => {
     const names = new Map<number, string>([[checksum("R_A"), "R_A"]]);
-    const nodes = [restart("R_A"), zone("A", "AScript"), zone("B", "BScript")];
+    const nodes = [restart("R_A"), zone("A", "AScript"), zone("B", "BScript"), zone("C", "CScript")];
     const ours = new Map([
         [checksum("AScript"), "SK3_KillSkater nodename=R_A"],
         [checksum("BScript"), "SK3_KillSkater nodename=R_A"],
+        [checksum("CScript"), "SK3_KillSkater nodename=R_A"],
     ]);
     const tp = theirs(
         [
             ["AScript", null],
             ["BScript", null],
+            ["CScript", null],
         ],
         [],
-        [["AScript", "Teleport_Generic"]],
+        [
+            ["AScript", "SpawnSound"],
+            ["CScript", "Teleport_Generic"],
+        ],
     );
-    const { kills, report } = applyKills(tp, ours, nodes, names);
-    assert.equal(kills.get(checksum("AScript")), "SK3_KillSkater nodename=R_A");
+    const carried = new Map<string, Carried | string>([
+        ["AScript", { body: "SpawnSound Chirp", helpers: new Map(), helperNames: new Map(), left: ["Gone_Fail"] }],
+        ["CScript", "no luck"],
+    ]);
+    (tp as unknown as { carry: (s: number) => Carried | string }).carry = (s) =>
+        carried.get(s === checksum("AScript") ? "AScript" : "CScript")!;
+    const { kills, changes, report } = applyKills(tp, ours, nodes, names);
+    assert.equal(kills.get(checksum("AScript")), "SpawnSound Chirp");
     assert.equal(kills.get(checksum("BScript")), "");
-    assert.ok(report.some((l) => /kept ours: AScript - THUGPRO's has no kill but calls/.test(l)));
+    // (can't be carried over: ours kept, reported as an error)
+    assert.equal(kills.get(checksum("CScript")), "SK3_KillSkater nodename=R_A");
+    assert.ok(report.some((l) => /error: TP-76 CScript.*can't be carried over: no luck/.test(l)));
+    assert.ok(report.some((l) => /AScript: left out, .* Gone_Fail/.test(l)));
+    assert.deepEqual(changes.map((c) => c.script).sort(), ["AScript", "BScript"]);
+});
+
+test("TP-76 carry: NeverScript's text cut into scripts, left-out statements removed, helpers written after the body", () => {
+    const text = [
+        "script A {",
+        "    if ! OnGround {",
+        "        Helper node=R text=<text> ",
+        "    } else {",
+        "        Gone_Fail ",
+        "    } ",
+        "} ",
+        "script Helper {",
+        "    sk3_teleporttonode nodename=<node> ",
+        "} ",
+        "__register_checksums__ OnGround",
+        "",
+    ].join("\n");
+    const blocks = scriptBlocks(text);
+    assert.deepEqual([...blocks.keys()], ["A", "Helper"]);
+    const body = leaveOut(blocks.get("A")!, ["Gone_Fail"]);
+    assert.equal(typeof body, "string");
+    assert.ok(!(body as string).includes("Gone_Fail"));
+    assert.deepEqual(leaveOut("x = Gone_Fail", ["Gone_Fail"]), {
+        error: "Gone_Fail (left out) is used other than as a statement",
+    });
+    const out = carriedText({
+        body: body as string,
+        helpers: new Map([[1, blocks.get("Helper")!]]),
+        helperNames: new Map([[1, "Helper"]]),
+        left: ["Gone_Fail"],
+    });
+    assert.match(out, /^if ! OnGround \{\n {8}Helper node=R text=<text>/);
+    assert.match(out, /\n\}\nscript Helper \{\n {4}sk3_teleporttonode nodename=<node>$/);
 });
