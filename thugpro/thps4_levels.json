@@ -744,49 +744,9 @@
           "AbsentInNetGames"
         ]
       },
-      "TRG_Lon_Car_ParkGarage02": {
-        "remove": [
-          "AbsentInNetGames"
-        ]
-      },
-      "TRG_Lon_Car_ParkGarage05": {
-        "remove": [
-          "AbsentInNetGames"
-        ]
-      },
-      "TRG_Lon_Car_ParkGarage06": {
-        "remove": [
-          "AbsentInNetGames"
-        ]
-      },
-      "TRG_Lon_Car_ParkGarage11": {
-        "remove": [
-          "AbsentInNetGames"
-        ]
-      },
-      "TRG_Lon_Car_ParkGarage16": {
-        "remove": [
-          "AbsentInNetGames"
-        ]
-      },
       "TRG_ParkingGarrage_Elevator": {
         "add": [
           "CreatedAtStart"
-        ]
-      },
-      "TRG_Lon_Car_ParkGarage_Gap01": {
-        "remove": [
-          "AbsentInNetGames"
-        ]
-      },
-      "TRG_Lon_Car_ParkGarage_Gap03": {
-        "remove": [
-          "AbsentInNetGames"
-        ]
-      },
-      "TRG_Lon_Car_ParkGarage_Gap04": {
-        "remove": [
-          "AbsentInNetGames"
         ]
       },
       "TRG_Lon_Garage_ElevatorDoor01": {
