@@ -4248,6 +4248,62 @@
       }
     }
   },
+  "net_scripts": {
+    "_register": "TP-75",
+    "_note": "Hand-verified (round TPFIX2, 2026-12-08), not extracted: THPS4 scripts THUGPRO edited so their object can be in a network game (no path manager there), taken by reference from THUGPRO's installed level scripts and run in network games only (thugpro_new.ts applyNetScripts: the script dispatched by InNetGame to THUGPRO's / THPS4's; the user, 2026-12-08: both present online without a path manager, as on THUGPRO). The core's absentInNetGames counts only what a network game runs, so the objects lose THPS4's AbsentInNetGames.",
+    "files": {
+      "alc/alc_scripts": {
+        "prx": "data\\pre\\ALC_scripts.prx",
+        "entry": "levels\\alc\\alc_scripts.qb",
+        "size": 33453,
+        "sha256": "cf020c1ed06f02189f19367a2ff3743101666e97948a1a8436fa6ef044039913"
+      },
+      "sf2/sf2_scripts": {
+        "prx": "data\\pre\\SF2_scripts.prx",
+        "entry": "levels\\sf2\\sf2_scripts.qb",
+        "size": 10114,
+        "sha256": "912465ee42f5cc25671a633ad46ae07a9a65763c22bcb390886525fccc44992f"
+      }
+    },
+    "levels": {
+      "Alc": {
+        "ALC_MoveBar": {
+          "file": "alc/alc_scripts",
+          "why": "THUGPRO wraps the pool bar's movement (Obj_FollowPathLinked and its loop) in if NOT InNetGame: on_PillPoolBar01 is there in a network game and stands still; THPS4's runs elsewhere"
+        }
+      },
+      "Sf2": {
+        "SF2_G_GAP2_Ball": {
+          "file": "sf2/sf2_scripts",
+          "why": "THUGPRO emptied the ball gap's scripts (SF2_G_GAP2_Ball sets the exceptions that make the ball follow its path, SF2_G_GAP2_BallMove follows it; Wire / WireRock / BallRock rock the wire and ball; GapDone sends the ball off and kills the supports): with them empty EMB_Ball07 is there in a network game, where no path manager is made. THPS4's run elsewhere"
+        },
+        "SF2_G_GAP2_BallMove": {
+          "file": "sf2/sf2_scripts",
+          "why": "THUGPRO emptied the ball gap's scripts (SF2_G_GAP2_Ball sets the exceptions that make the ball follow its path, SF2_G_GAP2_BallMove follows it; Wire / WireRock / BallRock rock the wire and ball; GapDone sends the ball off and kills the supports): with them empty EMB_Ball07 is there in a network game, where no path manager is made. THPS4's run elsewhere"
+        },
+        "SF2_G_GAP2_BallRock": {
+          "file": "sf2/sf2_scripts",
+          "why": "THUGPRO emptied the ball gap's scripts (SF2_G_GAP2_Ball sets the exceptions that make the ball follow its path, SF2_G_GAP2_BallMove follows it; Wire / WireRock / BallRock rock the wire and ball; GapDone sends the ball off and kills the supports): with them empty EMB_Ball07 is there in a network game, where no path manager is made. THPS4's run elsewhere"
+        },
+        "SF2_G_GAP2_BallJump": {
+          "file": "sf2/sf2_scripts",
+          "why": "THUGPRO emptied the ball gap's scripts (SF2_G_GAP2_Ball sets the exceptions that make the ball follow its path, SF2_G_GAP2_BallMove follows it; Wire / WireRock / BallRock rock the wire and ball; GapDone sends the ball off and kills the supports): with them empty EMB_Ball07 is there in a network game, where no path manager is made. THPS4's run elsewhere"
+        },
+        "SF2_G_GAP2_Wire": {
+          "file": "sf2/sf2_scripts",
+          "why": "THUGPRO emptied the ball gap's scripts (SF2_G_GAP2_Ball sets the exceptions that make the ball follow its path, SF2_G_GAP2_BallMove follows it; Wire / WireRock / BallRock rock the wire and ball; GapDone sends the ball off and kills the supports): with them empty EMB_Ball07 is there in a network game, where no path manager is made. THPS4's run elsewhere"
+        },
+        "SF2_G_GAP2_WireRock": {
+          "file": "sf2/sf2_scripts",
+          "why": "THUGPRO emptied the ball gap's scripts (SF2_G_GAP2_Ball sets the exceptions that make the ball follow its path, SF2_G_GAP2_BallMove follows it; Wire / WireRock / BallRock rock the wire and ball; GapDone sends the ball off and kills the supports): with them empty EMB_Ball07 is there in a network game, where no path manager is made. THPS4's run elsewhere"
+        },
+        "SF2_G_GAP2_GapDone": {
+          "file": "sf2/sf2_scripts",
+          "why": "THUGPRO emptied the ball gap's scripts (SF2_G_GAP2_Ball sets the exceptions that make the ball follow its path, SF2_G_GAP2_BallMove follows it; Wire / WireRock / BallRock rock the wire and ball; GapDone sends the ball off and kills the supports): with them empty EMB_Ball07 is there in a network game, where no path manager is made. THPS4's run elsewhere"
+        }
+      }
+    }
+  },
   "port_changes": {
     "_register": "PC-THPS4-1 ... PC-THPS4-13 (README.md here: \"Our own changes (port_changes)\")",
     "_note": "This project's own changes to THPS4's levels - neither THPS4's data nor THUGPRO's. Applied whatever --compat says (they are not THUGPRO data: --compat none keeps them); thps4_levels.ts convert --no-port-changes leaves out all but the required ones (THPS4's data as it is, but what a level needs to load or install). Each entry: id, op (add / set / remove), rule (the converter step that applies it: thps4_levels.portChanges), target (target.level or target.levels: a list or \"*\"), why, required (true: a level needs it to load / make_menu_level needs it - kept with --no-port-changes). A \"set\" on something the level hasn't is an error the converter reports, never an add.",
