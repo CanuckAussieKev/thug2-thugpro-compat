@@ -4828,6 +4828,7 @@
               }
             }
           },
+          "scope": "network games only",
           "original_objects": [
             "TRGP_Gap_FuckPolice01",
             "TRGP_Gap_FuckPolice02",
@@ -4847,16 +4848,14 @@
             "TRGP_RailGaping14",
             "TRGP_RailGaping15",
             "TRGP_RailGaping16",
-            "MidArea_dt_01",
             "AP_Alarm_Sound",
             "AP_Alarm_Sound01",
             "AP_Alarm_Sound02",
             "AP_Alarm_Sound03",
             "AP_Alarm_Sound04",
-            "AP_Alarm_Sound05",
-            "StartArea_20"
+            "AP_Alarm_Sound05"
           ],
-          "note": "TPFIX (the user, 2026-12-08): THUGPRO's one-sided trigger faces are a defect against THUG2 and nothing physical depends on them - the gap triggers start / end gaps (score only), MidArea_dt_01 / StartArea_20 run CAG_Boundary (empty), AP_Alarm_Sound* run AP_Door_Alarm (light pieces and a sound, only outside multiplayer), the TRGP_Gap_FuckPolice01 / GrindTheDish05-08 faces have no TriggerScript: every object the original's in every mode (original_objects)."
+          "note": "TPFIX (the user, 2026-12-08): THUGPRO's one-sided trigger faces are a defect against THUG2. Where nothing physical depends on them - the gap triggers start / end gaps (score only), AP_Alarm_Sound* run AP_Door_Alarm (light pieces and a sound, only outside multiplayer), the TRGP_Gap_FuckPolice01 / GrindTheDish05-08 faces have no TriggerScript - the original's in every mode (original_objects). TPSCRIPTS (the user, 2026-12-08: a skatable-surface difference takes THUGPRO's online): MidArea_dt_01 (3 faces, zero area) and StartArea_20 (2 faces, the backs of a solid strip) differ in collidable trigger faces (flag 0x40 alone), so THUGPRO's one-sided faces in network games only, the original elsewhere."
         },
         {
           "id": "T2-AP-4",
