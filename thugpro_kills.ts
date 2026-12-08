@@ -9,19 +9,24 @@
 // level that THUGPRO's level defines too, the kill is THUGPRO's: its kind (normal, water, instant), the restart it
 // names (nodename= / node=, a <param> taken from the caller) and Bail; none named - KillSkater's own choice, the first
 // restart the trigger node links, nothing when it links none (the skater bails where it is). A trigger script THUGPRO's
-// level defines without a kill is no kill zone in ours either; one ours doesn't kill with that THUGPRO's does becomes
-// one. Our own messages / colours stay (each machine's own text).
+// level defines without a kill (empty, or calling only scripts THUGPRO emptied) is no kill zone in ours either; one ours
+// doesn't kill with that THUGPRO's does becomes one. Our own messages, colours, death sound and NoMessage stay. Ours is
+// left as it is where it already does what THUGPRO's does - the same kind, restart and Bail (round TPRULES: the
+// converters port the source game's kills whole, so this carries THUGPRO's own edits only).
 //
-// Kept ours (reported): a THUGPRO restart (any node: KillSkater takes a waypoint too) our level hasn't, and a water kill with no restart - THUG2's water kill
-// hides the skater and pauses its physics until a restart puts it back (SK3_Killskater_Finish), so with none it would
-// stay hidden for good: THUGPRO's San Francisco oceans and London river edge (for the user's decision).
+// Kept ours (reported): a THUGPRO restart (any node: KillSkater takes a waypoint too) our level hasn't; a water kill with
+// no restart - THUG2's water kill hides the skater and pauses its physics until a restart puts it back
+// (SK3_Killskater_Finish), so with none it would stay hidden for good: THUGPRO's San Francisco oceans and London river
+// edge (for the user's decision); and a THUGPRO script with no kill that does something else (Zoo's
+// TRGP_LeavingArea02Script, THUGPRO_Televator) - never emptied: ours, the source game's, stays (round TPRULES).
 
+import { nameValue } from "thug2-level-converter-core/level_port/nodes.ts";
 import * as qb from "thug2-level-converter-core/level_port/qb.ts";
 import { Name, Struct } from "thug2-level-converter-core/level_port/qb.ts";
 import { readDefs, type ThugproScripts } from "./thugpro_goals.ts";
 import { nodeArray } from "./thugpro_nodes.ts";
 
-type How = "normal" | "water" | "instant";
+type How = "normal" | "water" | "pungee" | "instant";
 interface Kill {
     how: How;
     restart: number | null; // a name checksum (nodename= / node=), null: KillSkater's own choice
@@ -35,7 +40,7 @@ interface Args {
 const ck = qb.checksum;
 const KILLERS = new Map<number, How>([
     [ck("SK3_KillSkater"), "normal"],
-    [ck("SK3_KillSkater_Pungee"), "normal"],
+    [ck("SK3_KillSkater_Pungee"), "pungee"],
     [ck("SK3_KillSkater_Water"), "water"],
     [ck("SK3_Killskater_Finish"), "normal"],
     [ck("KillSkater"), "instant"],
@@ -151,6 +156,8 @@ export class ThugproKills {
     // (trigger script -> the restart its nodes link first - KillSkater's own choice; null when none or they differ)
     readonly linked = new Map<number, number | null>();
     readonly nodeTriggers = new Map<number, number | null>(); // (THUGPRO's node -> its TriggerScript, null none)
+    // (a trigger script with no kill that does something else: its first call - round TPRULES)
+    readonly work = new Map<number, number>();
     readonly names: Map<number, string>;
     private readonly find: (s: number) => Buffer | undefined;
 
@@ -196,7 +203,26 @@ export class ThugproKills {
                 // (not a node array file)
             }
         }
-        for (const s of triggers) if (level.scripts.has(s)) this.kills.set(s, this.killOf(s, NO_ARGS, 0));
+        for (const s of triggers) {
+            if (!level.scripts.has(s)) continue;
+            const kill = this.killOf(s, NO_ARGS, 0);
+            this.kills.set(s, kill);
+            const work = kill === null ? this.workOf(s, 0) : null;
+            if (work !== null) this.work.set(s, work);
+        }
+    }
+
+    // (the first command a script runs that isn't an empty script of THUGPRO's - its SZ_WaterEdgeKill, SV_RoofKill
+    // are emptied on purpose: no work; null none)
+    private workOf(script: number, depth: number): number | null {
+        const code = this.find(script);
+        if (code === undefined || depth > 4) return null;
+        for (const [called] of statements(code)) {
+            if (called === script) continue;
+            if (this.find(called) === undefined) return called;
+            if (this.workOf(called, depth + 1) !== null) return called;
+        }
+        return null;
     }
 
     private killOf(script: number, args: Args, depth: number): Kill | null {
@@ -254,19 +280,69 @@ export function applyKills(
         const t = n.get("TriggerScript");
         if (t instanceof Name) ourTriggers.add(t.value);
     }
+    // (script -> the restart our trigger nodes link first - KillSkater's own choice in ours; null none or they differ)
+    const ourLinked = new Map<number, number | null>();
+    for (const n of nodes) {
+        const t = n.get("TriggerScript");
+        if (!(t instanceof Name)) continue;
+        let pick: number | null = null;
+        const links = n.get("Links");
+        if (Array.isArray(links))
+            for (const l of links) {
+                const m = nodes[Number(l)];
+                const name = m?.get("Name");
+                const cls = m?.get("Class");
+                if (name instanceof Name && cls instanceof Name && cls.value === K.restart) {
+                    pick = name.value;
+                    break;
+                }
+            }
+        const had = ourLinked.get(t.value);
+        ourLinked.set(t.value, had !== undefined && had !== pick ? null : pick);
+    }
+    // (what our command does: its kind - pungee counted as normal, the same kill but for its sound and messages -,
+    // where it puts the skater, Bail)
+    const ourKill = (script: number, command: string): { how: How; restart: number | null; bail: boolean } => {
+        const head = command.split(" ")[0]!.toLowerCase();
+        const how: How =
+            head === "killskater"
+                ? "instant"
+                : head.endsWith("_water") || /\swater\b/i.test(command)
+                  ? "water"
+                  : "normal";
+        const named = /\s(?:nodename|node)=(#?\w+)/.exec(command);
+        const restart = named ? nameValue(named[1]!) : (ourLinked.get(script) ?? null);
+        return { how, restart, bail: /\sBail\b/i.test(command) };
+    };
     const text = (v: number): string => names.get(v) ?? tpk.names.get(v) ?? `#${v.toString(16).padStart(8, "0")}`;
     for (const [script, kill] of [...tpk.kills].sort((a, b) => a[0] - b[0])) {
         if (!ourTriggers.has(script)) continue;
         const before = kills.get(script);
         if (kill === null) {
             if (before === undefined || before === "") continue;
+            // (THUGPRO's script does something else, not nothing: not emptied - ours, the source game's kill, stays
+            // and is reported; THAW Hollywood's Z_HO_TRGP_ElCapitanTower01Script teleports - round TPRULES)
+            const work = tpk.work.get(script);
+            if (work !== undefined) {
+                report.push(
+                    `    kept ours: ${text(script)} - THUGPRO's has no kill but calls ${text(work)}; ours is the source game's`,
+                );
+                continue;
+            }
             out.set(script, "");
             changes.push({ script: text(script), before, after: "" });
             continue;
         }
-        // (none named: KillSkater's own choice - the restart THUGPRO's trigger node links, written out: our converter
-        // may not keep the source game's links)
+        // (none named: KillSkater's own choice - the restart THUGPRO's trigger node links; written out unless our trigger
+        // nodes link it too - our converter may not keep the source game's links)
         const restart = kill.restart ?? tpk.linked.get(script) ?? null;
+        // (our kill doing what THUGPRO's does - the same kind, restart and Bail: ours as it is, its own sound and
+        // messages with it; round TPRULES)
+        if (before) {
+            const o = ourKill(script, before);
+            const how = (h: How): How => (h === "pungee" ? "normal" : h);
+            if (how(o.how) === how(kill.how) && o.restart === restart && o.bail === kill.bail) continue;
+        }
         if (restart !== null && !ourRestarts.has(restart)) {
             report.push(`    kept ours: ${text(script)} - THUGPRO's restart ${text(restart)} isn't in our level`);
             continue;
@@ -277,18 +353,28 @@ export function applyKills(
             );
             continue;
         }
-        // (our messages and colours kept)
-        const ownArgs = [...(before ?? "").matchAll(/(?<=\s)(?:message[1-4]|r|g|b)=(?:"[^"]*"|'[^']*'|\S+)/gi)].map(
-            (m) => m[0],
-        );
+        // (our messages, colours, death sound and NoMessage kept - THUG1 New York's kills pass NoMessage, THUGPRO's too)
+        const ownArgs = [
+            ...(before ?? "").matchAll(
+                /(?<=\s)(?:NoMessage\b|(?:message[1-4]|r|g|b|DeathSound)=(?:"[^"]*"|'[^']*'|\S+))/gi,
+            ),
+        ].map((m) => m[0]);
         const words: string[] = [
-            kill.how === "water" ? "SK3_KillSkater_Water" : kill.how === "instant" ? "KillSkater" : "SK3_KillSkater",
+            kill.how === "water"
+                ? "SK3_KillSkater_Water"
+                : kill.how === "instant"
+                  ? "KillSkater"
+                  : kill.how === "pungee"
+                    ? "SK3_KillSkater_Pungee"
+                    : "SK3_KillSkater",
         ];
-        if (restart !== null) {
+        // (THUGPRO's linked choice that our trigger nodes link too: left to KillSkater, as THUGPRO has it)
+        if (restart !== null && !(kill.restart === null && ourLinked.get(script) === restart)) {
             if (!names.has(restart)) names.set(restart, text(restart));
             words.push(`${kill.how === "instant" ? "node" : "nodename"}=${qb.nameText(restart, names)}`);
         }
-        if (kill.bail && kill.how === "normal") words.push("Bail");
+        // (Bail: THUG2's SK3_Killskater_Finish takes it from any of its kills - London's water kills pass it)
+        if (kill.bail && kill.how !== "instant") words.push("Bail");
         if (kill.how !== "instant") words.push(...ownArgs);
         const after = words.join(" ");
         if (after === before) continue;
