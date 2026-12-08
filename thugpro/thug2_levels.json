@@ -445,7 +445,6 @@
           "what": "level_option",
           "class": "cosmetic",
           "enabled": true,
-          "scope": "outside career",
           "applicable": true,
           "description": "THUGPRO's host option \"(no menu item)\" (SERVER_LEVEL_CHANGE_02_ON): bo_LEVEL_CHANGE_02 off after loading, THUGPRO's state unless the host switches it",
           "scripts": [
@@ -463,7 +462,8 @@
               }
             ]
           },
-          "note": "applied as the state after loading only; a host switching it needs THUGPRO's messages 155-159"
+          "note": "applied as the state after loading only; a host switching it needs THUGPRO's messages 155-159",
+          "scope": "outside career"
         },
         {
           "id": "T2-BO-4",
@@ -1035,7 +1035,6 @@
           "what": "collision+rails",
           "class": "parity",
           "enabled": true,
-          "scope": "outside career",
           "applicable": true,
           "description": "Level_BA's setup_script BA_Setup -> THUGPRO's thugpro_BA_Setup (it creates / kills collision, rails nodes)",
           "scripts": [
@@ -1077,7 +1076,8 @@
           ],
           "level_setup": {
             "setup_script": "thugpro_BA_Setup"
-          }
+          },
+          "scope": "outside career"
         },
         {
           "id": "T2-BA-2",
@@ -1370,6 +1370,13 @@
               "from": "thugpro_ba.prx: levels\\ba\\ba_thugpro.qb",
               "crc": 1293084952
             }
+          ],
+          "level_changes": [
+            {
+              "name": "BA_LevelChanges",
+              "from": "thugpro_ba.prx: levels\\ba\\ba_thugpro.qb",
+              "crc": 2778769403
+            }
           ]
         },
         {
@@ -1379,7 +1386,6 @@
           "what": "gaps",
           "class": "visible",
           "enabled": true,
-          "scope": "outside career",
           "applicable": true,
           "description": "BA's level scripts as THUGPRO's files have them (thugpro_ba.prx: levels\\BA\\thugpro\\BA.qb): 3 scripts changed / added: TRG_BA_BullAfter_BullScript, TRG_BA_Rail668Script, TRG_BA_Rail1350Script",
           "replace_scripts": [
@@ -1410,7 +1416,8 @@
               "from": "thugpro_ba.prx: levels\\ba\\ba_thugpro.qb",
               "crc": 3101319634
             }
-          ]
+          ],
+          "scope": "outside career"
         },
         {
           "id": "T2-BA-6",
@@ -1419,7 +1426,6 @@
           "what": "scripts",
           "class": "cosmetic",
           "enabled": true,
-          "scope": "outside career",
           "applicable": true,
           "description": "BA's level scripts as THUGPRO's files have them (thugpro_ba.prx: levels\\BA\\thugpro\\BA.qb): 77 scripts changed / added: TRG_BA_Restart_BridgePassableScript, TRG_BA_Restart_BridgeImpassableScript, TRG_BA_Restart_BullAfterScript, TRG_BA_Restart_BullBefore_SmokeStackScript, TRG_BA_BullBefore_Bull01Script, TRG_BA_Bull_BullDuring_OutOfTruckScript, TRG_BA_Bull_BullDuring_HospitalScript, TRG_BA_Bull_BullDuring_SantsBenchScript (+69 more)",
           "replace_scripts": [
@@ -1850,7 +1856,8 @@
               "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
               "crc": 218923680
             }
-          ]
+          ],
+          "scope": "outside career"
         },
         {
           "id": "T2-BA-7",
@@ -2178,7 +2185,6 @@
           "what": "collision",
           "class": "parity",
           "enabled": true,
-          "scope": "outside career",
           "applicable": true,
           "description": "AU's level scripts as THUGPRO's files have them (thugpro_au.prx: levels\\AU\\thugpro\\AU.qb): 6 scripts changed / added: AU_thugpro_Setup (new), AU_thugpro_Initializer (new), TRG_PostEvent_A_CraneGrind04Script, TRG_PostEvent_A_CraneGrind01Script, TRG_56Script, TRG_57Script - they create / kill collision nodes",
           "replace_scripts": [
@@ -2213,7 +2219,8 @@
               "crc": 3193887948
             }
           ],
-          "scripts": []
+          "scripts": [],
+          "scope": "outside career"
         },
         {
           "id": "T2-AU-4",
@@ -3007,7 +3014,6 @@
           "what": "collision",
           "class": "parity",
           "enabled": true,
-          "scope": "outside career",
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 2 collision nodes, CreatedAtStart taken off: Geo_PreEvent_A_InvColl01 (CreatedAtStart taken off), Geo_PreEvent_A_Wall01 (CreatedAtStart taken off)",
           "nodes": ["Geo_PreEvent_A_InvColl01", "Geo_PreEvent_A_Wall01"],
@@ -3015,7 +3021,8 @@
             "created_at_start": {
               "off": ["Geo_PreEvent_A_InvColl01", "Geo_PreEvent_A_Wall01"]
             }
-          }
+          },
+          "scope": "outside career"
         },
         {
           "id": "T2-AU-11",
@@ -3024,7 +3031,6 @@
           "what": "scenery",
           "class": "cosmetic",
           "enabled": true,
-          "scope": "outside career",
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 3 scenery nodes, CreatedAtStart taken off: Geo_TrashBin02_Shadow (CreatedAtStart taken off), Geo_TrashBin01_Shadow (CreatedAtStart taken off), Geo_PreEvent_A_Wall02 (CreatedAtStart taken off)",
           "nodes": ["Geo_TrashBin02_Shadow", "Geo_TrashBin01_Shadow", "Geo_PreEvent_A_Wall02"],
@@ -3032,7 +3038,8 @@
             "created_at_start": {
               "off": ["Geo_TrashBin02_Shadow", "Geo_TrashBin01_Shadow", "Geo_PreEvent_A_Wall02"]
             }
-          }
+          },
+          "scope": "outside career"
         },
         {
           "id": "T2-AU-12",
@@ -3105,7 +3112,6 @@
           "what": "rails",
           "class": "parity",
           "enabled": true,
-          "scope": "outside career",
           "applicable": true,
           "description": "AU's node array as THUGPRO's: 1 rails nodes, TriggerScript: TRG_PreEvent_A_Hydrant01 (TriggerScript: TRG_PreEvent_A_Hydrant01Script -> (none))",
           "nodes": ["TRG_PreEvent_A_Hydrant01"],
@@ -3115,7 +3121,8 @@
                 "TriggerScript": null
               }
             }
-          }
+          },
+          "scope": "outside career"
         },
         {
           "id": "T2-AU-14",
@@ -3684,9 +3691,6 @@
           "what": "collision",
           "class": "visible",
           "enabled": true,
-          "scope": "network games only",
-          "original_objects": ["skylight02", "skylight08", "Skylight09"],
-          "note": "TPFIX (the user, 2026-12-08): THUGPRO's one-sided trigger faces are a defect against THUG2. skylight02 (ShatterAndDie of its own faces, all non-collidable), skylight08 / Skylight09 (no TriggerScript) change nothing physical: the original's two-sided faces in every mode (original_objects). Skylight001 runs SC_WoodPlank, which kills Plank_TriggerBox01 (12 solid faces) on the triggering machine (no NetEnabled: local): physical, so THUGPRO's faces in network games only.",
           "applicable": true,
           "description": "SC's collision as THUGPRO's (sccol_thugpro.prx: levels\\SC\\SC.col.xbx): 4 objects, 10 faces - skylight02 (4 of 18 faces taken out, all backs of two-sided faces, trigger faces only), skylight08 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), Skylight09 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), Skylight001 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only)",
           "nodes": ["skylight02", "skylight08", "Skylight09", "Skylight001"],
@@ -3709,7 +3713,10 @@
                 "remove": [2, 3]
               }
             }
-          }
+          },
+          "scope": "network games only",
+          "original_objects": ["skylight02", "skylight08", "Skylight09"],
+          "note": "TPFIX (the user, 2026-12-08): THUGPRO's one-sided trigger faces are a defect against THUG2. skylight02 (ShatterAndDie of its own faces, all non-collidable), skylight08 / Skylight09 (no TriggerScript) change nothing physical: the original's two-sided faces in every mode (original_objects). Skylight001 runs SC_WoodPlank, which kills Plank_TriggerBox01 (12 solid faces) on the triggering machine (no NetEnabled: local): physical, so THUGPRO's faces in network games only."
         },
         {
           "id": "T2-SC-5",
@@ -4012,8 +4019,6 @@
           "what": "collision",
           "class": "visible",
           "enabled": true,
-          "scope": "network games only",
-          "note": "TPFIX (the user, 2026-12-08): THUGPRO's one-sided trigger faces are a defect against THUG2; spray_03 runs DJ_Spray2, which shatters Jam_GOAL_Valve03 (44 solid faces) on the triggering machine (no NetEnabled: local): physical, so THUGPRO's faces in network games only, the original's elsewhere.",
           "applicable": true,
           "description": "DJ's collision as THUGPRO's (djcol_thugpro.prx: levels\\DJ\\DJ.col.xbx): 1 objects, 2 faces - spray_03 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only)",
           "nodes": ["spray_03"],
@@ -4024,7 +4029,9 @@
                 "remove": [2, 3]
               }
             }
-          }
+          },
+          "scope": "network games only",
+          "note": "TPFIX (the user, 2026-12-08): THUGPRO's one-sided trigger faces are a defect against THUG2; spray_03 runs DJ_Spray2, which shatters Jam_GOAL_Valve03 (44 solid faces) on the triggering machine (no NetEnabled: local): physical, so THUGPRO's faces in network games only, the original's elsewhere."
         },
         {
           "id": "T2-DJ-4",
@@ -4164,7 +4171,6 @@
           "what": "collision+rails",
           "class": "parity",
           "enabled": true,
-          "scope": "outside career",
           "applicable": true,
           "description": "LA's level scripts as THUGPRO's files have them (thugpro_la.prx: levels\\LA\\thugpro\\LA.qb, thugpro_la.prx: levels\\LA\\thugpro\\LA_scripts.qb): 21 scripts changed / added: TRGP_CarFall_E01Script, TRGP_CarFall_E03Script, LA_Main_Initializer, LA_Goals, LA_LowCarb, LA_combo_check, LA_incombo, AP_circlebench (+13 more) - they create / kill collision, rails nodes",
           "replace_scripts": [
@@ -4274,7 +4280,8 @@
               "crc": 3125994887
             }
           ],
-          "scripts": []
+          "scripts": [],
+          "scope": "outside career"
         },
         {
           "id": "T2-LA-3",
@@ -4283,7 +4290,6 @@
           "what": "gaps",
           "class": "visible",
           "enabled": true,
-          "scope": "outside career",
           "applicable": true,
           "description": "LA's level scripts as THUGPRO's files have them (thugpro_la.prx: levels\\LA\\thugpro\\LA.qb, thugpro_la.prx: levels\\LA\\thugpro\\LA_scripts.qb): 5 scripts changed / added: LA_AndyManualS, LA_AndyManualE, LA_Gap_NG_End, LA_Gap_SG_End, LA_Gap_EG_End - they create / kill collision, rails nodes",
           "replace_scripts": [
@@ -4313,7 +4319,8 @@
               "crc": 1972264121
             }
           ],
-          "scripts": []
+          "scripts": [],
+          "scope": "outside career"
         },
         {
           "id": "T2-LA-4",
@@ -4683,8 +4690,6 @@
           "what": "collision",
           "class": "visible",
           "enabled": true,
-          "original_objects": ["TRGP_Gap_FuckPolice01", "TRGP_Gap_FuckPolice02", "TRGP_GrindTheDish05", "TRGP_GrindTheDish06", "TRGP_GrindTheDish07", "TRGP_GrindTheDish08", "TRGP_RailGaping05", "TRGP_RailGaping06", "TRGP_RailGaping07", "TRGP_RailGaping08", "TRGP_RailGaping09", "TRGP_RailGaping10", "TRGP_RailGaping11", "TRGP_RailGaping12", "TRGP_RailGaping13", "TRGP_RailGaping14", "TRGP_RailGaping15", "TRGP_RailGaping16", "MidArea_dt_01", "AP_Alarm_Sound", "AP_Alarm_Sound01", "AP_Alarm_Sound02", "AP_Alarm_Sound03", "AP_Alarm_Sound04", "AP_Alarm_Sound05", "StartArea_20"],
-          "note": "TPFIX (the user, 2026-12-08): THUGPRO's one-sided trigger faces are a defect against THUG2 and nothing physical depends on them - the gap triggers start / end gaps (score only), MidArea_dt_01 / StartArea_20 run CAG_Boundary (empty), AP_Alarm_Sound* run AP_Door_Alarm (light pieces and a sound, only outside multiplayer), the TRGP_Gap_FuckPolice01 / GrindTheDish05-08 faces have no TriggerScript: every object the original's in every mode (original_objects).",
           "applicable": true,
           "description": "AP's collision as THUGPRO's (APcol_thugpro.prx: levels\\AP\\AP.col.xbx): 26 objects, 53 faces - TRGP_Gap_FuckPolice01 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_Gap_FuckPolice02 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_GrindTheDish05 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_GrindTheDish06 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only), TRGP_GrindTheDish07 (2 of 4 faces taken out, all backs of two-sided faces, trigger faces only) (+21 more)",
           "nodes": [
@@ -4822,7 +4827,36 @@
                 "remove": [13, 15]
               }
             }
-          }
+          },
+          "original_objects": [
+            "TRGP_Gap_FuckPolice01",
+            "TRGP_Gap_FuckPolice02",
+            "TRGP_GrindTheDish05",
+            "TRGP_GrindTheDish06",
+            "TRGP_GrindTheDish07",
+            "TRGP_GrindTheDish08",
+            "TRGP_RailGaping05",
+            "TRGP_RailGaping06",
+            "TRGP_RailGaping07",
+            "TRGP_RailGaping08",
+            "TRGP_RailGaping09",
+            "TRGP_RailGaping10",
+            "TRGP_RailGaping11",
+            "TRGP_RailGaping12",
+            "TRGP_RailGaping13",
+            "TRGP_RailGaping14",
+            "TRGP_RailGaping15",
+            "TRGP_RailGaping16",
+            "MidArea_dt_01",
+            "AP_Alarm_Sound",
+            "AP_Alarm_Sound01",
+            "AP_Alarm_Sound02",
+            "AP_Alarm_Sound03",
+            "AP_Alarm_Sound04",
+            "AP_Alarm_Sound05",
+            "StartArea_20"
+          ],
+          "note": "TPFIX (the user, 2026-12-08): THUGPRO's one-sided trigger faces are a defect against THUG2 and nothing physical depends on them - the gap triggers start / end gaps (score only), MidArea_dt_01 / StartArea_20 run CAG_Boundary (empty), AP_Alarm_Sound* run AP_Door_Alarm (light pieces and a sound, only outside multiplayer), the TRGP_Gap_FuckPolice01 / GrindTheDish05-08 faces have no TriggerScript: every object the original's in every mode (original_objects)."
         },
         {
           "id": "T2-AP-4",
