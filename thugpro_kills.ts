@@ -23,6 +23,7 @@
 import { nameValue } from "thug2-level-converter-core/level_port/nodes.ts";
 import * as qb from "thug2-level-converter-core/level_port/qb.ts";
 import { Name, Struct } from "thug2-level-converter-core/level_port/qb.ts";
+import { CFUNC_NAMES } from "thug2-level-converter-core/level_port/thug2_cfuncs.ts";
 import { readDefs, type ThugproScripts } from "./thugpro_goals.ts";
 import { nodeArray } from "./thugpro_nodes.ts";
 
@@ -149,6 +150,7 @@ function argsOf(rest: qb.Token[], caller: Args): Args {
 }
 
 const NO_ARGS: Args = { flags: new Set(), values: new Map() };
+const CFUNCS: ReadonlySet<number> = new Set(CFUNC_NAMES.map(ck));
 
 export class ThugproKills {
     readonly kills = new Map<number, Kill | null>(); // THUGPRO's trigger script -> its kill (null: none)
@@ -212,15 +214,17 @@ export class ThugproKills {
         }
     }
 
-    // (the first command a script runs that isn't an empty script of THUGPRO's - its SZ_WaterEdgeKill, SV_RoofKill
-    // are emptied on purpose: no work; null none)
+    // (the first command a script runs that does something: one of THUG2's own commands, or a script of THUGPRO's that
+    // runs one. Not an empty script - THUGPRO's SZ_WaterEdgeKill, SV_RoofKill are emptied on purpose - nor a script
+    // THUGPRO doesn't define: THUG2 runs nothing for it (New Jersey's BratRespawn, Kona's KofK_Exit_Area, Zoo's
+    // Zoo_KillSkater_Lions are called by THUGPRO's trigger scripts, defined nowhere in its files). null: none)
     private workOf(script: number, depth: number): number | null {
         const code = this.find(script);
         if (code === undefined || depth > 4) return null;
         for (const [called] of statements(code)) {
             if (called === script) continue;
-            if (this.find(called) === undefined) return called;
-            if (this.workOf(called, depth + 1) !== null) return called;
+            if (this.find(called) === undefined ? CFUNCS.has(called) : this.workOf(called, depth + 1) !== null)
+                return called;
         }
         return null;
     }
