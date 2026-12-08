@@ -10853,10 +10853,7 @@
         "archive": "SI_scripts.prx",
         "file": "levels\\si\\si_scripts.qb",
         "crc32": "04386d84",
-        "context": "none",
-        "replace_calls": {
-          "THUGPRO_ForceCreate": "Create"
-        }
+        "context": "none"
       },
       {
         "op": "add",
@@ -11649,6 +11646,74 @@
         "archive": "SI_scripts.prx",
         "file": "levels\\si\\si_scripts.qb",
         "crc32": "d871bf03"
+      },
+      {
+        "op": "add",
+        "id": "TPN-THPS3-4",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "THUGPRO_ForceCreate"
+        },
+        "why": "THUGPRO's own helper script (its thugpro_qb), called by the level's host option toggles",
+        "archive": "thugpro_qb.prx",
+        "file": "qb\\thugpro\\thugpro_utils.qb",
+        "crc32": "3b08bf47",
+        "context": "none"
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "ALF_SI_Init"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "38b92792",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "ALF_SI_LidOpen"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "e35d605e",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
+      },
+      {
+        "op": "set",
+        "id": "TPN-THPS3-5",
+        "kind": "script",
+        "target": {
+          "level": "si",
+          "name": "ALF_SI_JudgedScript"
+        },
+        "why": "THUGPRO's version of a THPS3 script, using its new nodes or scripts (replaces ours)",
+        "archive": "SI_scripts.prx",
+        "file": "levels\\si\\si_scripts.qb",
+        "crc32": "de2d58b6",
+        "replaces": true,
+        "context": "none",
+        "replace_calls": {
+          "THUGPRO_ForceCreate": "Create"
+        }
       }
     ],
     "_left_out": {
