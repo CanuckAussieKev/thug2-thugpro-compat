@@ -73,13 +73,13 @@ export function namesOf(code: Uint8Array): { all: Set<number>; calls: Set<number
     return { all, calls };
 }
 
-interface Defs {
+export interface Defs {
     scripts: Map<number, { code: Buffer; file: string }>;
     globals: Map<number, { value: QbValue; file: string }>;
     names: Map<number, string>;
 }
 
-function readDefs(files: Iterable<[string, Buffer]>): Defs {
+export function readDefs(files: Iterable<[string, Buffer]>): Defs {
     const out: Defs = { scripts: new Map(), globals: new Map(), names: new Map() };
     for (const [file, data] of files) {
         try {

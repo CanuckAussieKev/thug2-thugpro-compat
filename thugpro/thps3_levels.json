@@ -19785,5 +19785,10 @@
     "_note": "THUGPRO's goal scripts by reference (thugpro_goals.ts): the level's goals_script as THUGPRO's Levels.qb names it, the level scripts it reaches that ours doesn't define and THUGPRO's global scripts / values they need that THUG2 hasn't, read from the user's THUGPRO install when converting. engine_only: commands THUGPRO's DLL adds (a goal script calling one is left out) - none of the shared levels' goal scripts calls one (round TPGOALS).",
     "enabled": true,
     "engine_only": []
+  },
+  "kill_zones": {
+    "_register": "TP-76",
+    "_note": "THUGPRO's kill zones by reference (thugpro_kills.ts), in every mode: for each trigger script of the level THUGPRO's port defines too, the kill it makes (normal / water / instant, the restart it names or its trigger node links, Bail) read from the user's THUGPRO install when converting; one THUGPRO's level doesn't kill with is no kill zone in ours. Kept ours: a restart our level hasn't, a water kill naming no restart. The user's decision 2026-12-08 (round TPSCRIPTS).",
+    "enabled": true
   }
 }
