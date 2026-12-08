@@ -4159,6 +4159,95 @@
     "_note": "THUGPRO keeps THPS4's invisible door walls of the skate shop (InvisColl01's shop side, Object10's two invisible faces); ours opens the door (the user's request, 2026-10-19: port_changes PC-THPS4-1 / PC-THPS4-2). Off: enabled true keeps the walls as THUGPRO's",
     "enabled": false
   },
+  "setup_state": {
+    "_register": "TP-74",
+    "_note": "Hand-verified (round TPFIX, 2026-12-08), not extracted: what THUGPRO's level setup script creates / kills at every start, as node flags on THPS4's nodes (applied with TP-24's flags). The nodes are THPS4's own; THUGPRO's script lines are the evidence (its installed <level>_scripts.qb setup script). Zoo: everywhere (the user, 2026-12-08: the zoo entrance open in single-player too). Alc: AbsentInNetGames, so network games only (single-player keeps THPS4's).",
+    "Zoo": {
+      "why": "THUGPRO's Zoo_Setup creates Damage_boards02 and the DoorRotate / BounceDoor / FallenDoor pieces and kills BOARDED_01 unconditionally: the zoo entrance open. THPS4 does the same in its elephant-stampede scripts (Create / Kill of the same names), which then find the state already made: Create of a live node and Kill of a dead one change nothing. The DoorRotate / BounceDoor objects swing / fly off and Die as their scripts start.",
+      "nodes": {
+        "DoorRotate01": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "DoorRotate02": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "DoorRotate03": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "DoorRotate04": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "BounceDoor01": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "BounceDoor02": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "BounceDoor03": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "BounceDoor04": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "Damage_boards02": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "FallenDoor01": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "FallenDoor02": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "FallenDoor03": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "FallenDoor04": {
+          "add": [
+            "CreatedAtStart"
+          ]
+        },
+        "BOARDED_01": {
+          "remove": [
+            "CreatedAtStart"
+          ]
+        }
+      }
+    },
+    "Alc": {
+      "why": "THUGPRO's alc_Setup kills ac_LockCellblockWindowCollision (8 collidable faces) unconditionally; THPS4's setup kills only the cell block doors / windows.",
+      "nodes": {
+        "ac_LockCellblockWindowCollision": {
+          "add": [
+            "AbsentInNetGames"
+          ]
+        }
+      }
+    }
+  },
   "port_changes": {
     "_register": "PC-THPS4-1 ... PC-THPS4-13 (README.md here: \"Our own changes (port_changes)\")",
     "_note": "This project's own changes to THPS4's levels - neither THPS4's data nor THUGPRO's. Applied whatever --compat says (they are not THUGPRO data: --compat none keeps them); thps4_levels.ts convert --no-port-changes leaves out all but the required ones (THPS4's data as it is, but what a level needs to load or install). Each entry: id, op (add / set / remove), rule (the converter step that applies it: thps4_levels.portChanges), target (target.level or target.levels: a list or \"*\"), why, required (true: a level needs it to load / make_menu_level needs it - kept with --no-port-changes). A \"set\" on something the level hasn't is an error the converter reports, never an add.",
