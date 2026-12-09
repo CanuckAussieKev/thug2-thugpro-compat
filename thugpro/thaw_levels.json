@@ -1202,6 +1202,12 @@
             -70,
             3910.22
           ]
+        },
+        {
+          "node": "bastardrail1",
+          "links": [
+            "Z_SZ_TRG_2215"
+          ]
         }
       ],
       "renamed": [
