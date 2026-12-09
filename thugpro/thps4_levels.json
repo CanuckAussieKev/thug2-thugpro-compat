@@ -232,6 +232,51 @@
           "AbsentInNetGames"
         ]
       },
+      "TRG_FerrisCar": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_FerrisCar01": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_FerrisCar02": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_FerrisCar03": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_FerrisCar04": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_FerrisCar05": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_FerrisCar06": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_FerrisCar07": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_Veh_TopHat": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
       "TRGP_CompExit": {
         "remove": [
           "CreatedAtStart"
@@ -518,6 +563,16 @@
       },
       "Bucky_Rl_20": {
         "remove": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_G_Race2_Shck_Crne_H": {
+        "add": [
+          "AbsentInNetGames"
+        ]
+      },
+      "TRG_G_Race2_Shck_Crne_J": {
+        "add": [
           "AbsentInNetGames"
         ]
       },
