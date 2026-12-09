@@ -38139,6 +38139,11 @@
       }
     }
   },
+  "collision_scope": {
+    "_register": "TP-9",
+    "_note": "Which TP-9 face edits (`collision`) only network games get: an edit that sets any bit of network_only_set (16 = 0x10, non-collidable) goes into the level's second collision file, <level>_network.col.xbx, which THUG2 loads in a network game; every other mode loads <level>.col.xbx with THAW's face (round FIX B3). Why: THAW's skater collides with those faces and THUGPRO's passes through them - a physical change, so single-player keeps THAW's form and network games THUGPRO's (Sv2's three hydrant waters, El's park tree, Ma's graffiti 14: 114 faces). Written by hand; --extract-thugpro keeps it",
+    "network_only_set": 16
+  },
   "node_flag_values": {
     "_register": "TP-40",
     "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx, levels\\<level>\\<level>.qb: its global table `NODEFLAG_... = 0 / 1` (its thugpro_dynamic.q creates a node whose CreatedFromVariable names a true one), against THAW's non-story values (thaw_levels.nonStoryNodeFlags: chapter_info.qb game_progress_set_non_story_mode_nodeflags). Only the flags whose on / off differs; flags set in neither (or 0 in THUGPRO, unset in THAW) are off on both sides and not listed. Surveyed 2026-10-21 for all 15 areas: CH, MA, DN, JA, SZ, SV2, SV and LV have no differences.",

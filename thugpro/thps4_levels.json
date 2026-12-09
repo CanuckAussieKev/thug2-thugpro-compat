@@ -4134,7 +4134,7 @@
   },
   "collision_format": {
     "_register": "TP-61",
-    "_note": "THUGPRO's THPS4 collision files (measured on every face of the 9 shared levels: Cnv, Hof, Jnk, Kon, Lon, Zoo identical, Sch and SF2 but THUGPRO's hand edits): float vertices (no fixed-point grid), small faces (u8 vertex indices) for the objects with at most 256 vertices except in `large_faces` levels (College: every object large), and the face flags are THPS4's with the camera bit inverted (as ours) and `drop` (0x2000, set on every THPS4 face) taken off - every other bit kept (the skate shop, `camera_as_is`, keeps THPS4's camera bit too: its flags are THPS4's less 0x2000), including 0x1 / 0x2 / 0x200 / 0x800 / 0x4000 / 0x8000 and the trigger bit on every object. Off with --compat none",
+    "_note": "THUGPRO's THPS4 collision files (measured on every face of the 9 shared levels: Cnv, Hof, Jnk, Kon, Lon, Zoo identical, Sch and SF2 but THUGPRO's hand edits): float vertices (no fixed-point grid), small faces (u8 vertex indices) for the objects with at most 256 vertices except in `large_faces` levels (College: every object large), and the face flags are THPS4's with the camera bit inverted (as ours) and `drop` (0x2000, set on every THPS4 face) taken off - every other bit kept (the skate shop, `camera_as_is`, keeps THPS4's camera bit too: its flags are THPS4's less 0x2000 - recorded, not followed: the bit only steers the camera, so the converter inverts it there too, THPS4's meaning in every mode, round FIX B1), including 0x1 / 0x2 / 0x200 / 0x800 / 0x4000 / 0x8000 and the trigger bit on every object. Off with --compat none",
     "fixed_point": false,
     "small_faces": true,
     "large_faces": [
