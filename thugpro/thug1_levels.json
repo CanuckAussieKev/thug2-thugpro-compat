@@ -14824,5 +14824,90 @@
     "_register": "TP-76",
     "_note": "THUGPRO's kill zones by reference (thugpro_kills.ts), in every mode: for each trigger script of the level THUGPRO's port defines too, the kill it makes (normal / water / instant, the restart it names or its trigger node links, Bail) read from the user's THUGPRO install when converting; one THUGPRO's level doesn't kill with is no kill zone in ours. Kept ours: a restart our level hasn't, a water kill naming no restart. The user's decision 2026-12-08 (round TPSCRIPTS).",
     "enabled": true
+  },
+  "net_trigger_scripts_off": {
+    "_register": "TP-77",
+    "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx node arrays against THUG1's own: the nodes THUG1 gives a TriggerScript and THUGPRO's port none (its goal triggers - THUGPRO ports no goals). Our port runs THUG1's script outside network games and nothing in them (thug1_levels.netTriggersOff). Extracted by `node thug1_levels/thugpro_compare.ts --extract-thugpro` (thugpro_edits.handEdits; never typed in)",
+    "NJ": [
+      "G_TS_dt_rampy73",
+      "TRG_rail_dividers06",
+      "TRG_rail_riverfences11",
+      "TRG_rail_e_midhouse1_17",
+      "TRGP_Vis_Playground_Medium",
+      "TRGP_G_PS_ScoreEnterArea01",
+      "TRGP_G_PS_ScoreEnterArea02",
+      "TRGP_G_PS_ScoreEnterArea03",
+      "TRG_G_PS_MuskaSUV",
+      "TRG_rail_e_midhouse4_24",
+      "TRG_rail_e_midhouse4_25",
+      "NJ_House_Row3_North03",
+      "NJ_House_Row3_South03",
+      "Renamed_NJ_House_Column1_West03",
+      "NJE_Rename_apm_school06",
+      "NJ_Rename_House_Column1_East03",
+      "NJ_Rename_House_Column1_West03",
+      "GO_G_SkitchNode",
+      "NJE_Rename_apm_school05",
+      "NJ_House_School_North01",
+      "NJ_House_Column3_West02",
+      "RenameNJ_House_Column3_East04",
+      "NJ_House_School_North02IC",
+      "TRG_rail_e_midhouse1_29",
+      "NJ_House_School_North03",
+      "JG_NJ_CityHallLights",
+      "JG_NJ_HallRoof",
+      "EricChallengeRespawner",
+      "NJ_House_School_North02",
+      "DetachedNJ_House_Row3_South03"
+    ],
+    "NY": [
+      "TRG_NY_BB_JO_Taxi120",
+      "NY_G_BanksLine_NoGeo05",
+      "TRGB_Kill5Spots_PY",
+      "TRGB_Kill5Spots_77",
+      "TRGB_Kill5Spots_Waterfront",
+      "TRGB_Kill5Spots_Vet",
+      "TRGB_Kill5Spots_Banks"
+    ],
+    "FL": [
+      "TRGP_Lose_GS",
+      "FL_ext_SPOT_roof"
+    ],
+    "HI": [
+      "TRG_Rail_Hotel29",
+      "TRGP_GapEnd_Goal_Gap3",
+      "TRGP_HI_Goal_GS_Lose",
+      "Counter4_SpinChecker",
+      "HI_sr_pool_ground01",
+      "HI_sr_hotel_",
+      "TRG_HI_Secret_Tape01",
+      "TRG_Rail_Awning08",
+      "HI_sr_roof_kicker02",
+      "HI_tz_wavy_QP2",
+      "HI_tz_wavy_QP01",
+      "HI_tz_wavy_QP3",
+      "TRGP_ProTestGap2B",
+      "TRGP_HI_Goal_Gaps_KillPlane",
+      "HI_tz_bus_QP01",
+      "HI_tz_bus_QP02",
+      "HI_tz_bus_QP03",
+      "TRGP_TeleportUP01",
+      "TRGP_TeleportDown01"
+    ],
+    "SJ": [
+      "TRW_65",
+      "TRG_rail_11",
+      "TRG_02",
+      "TRG_16",
+      "TRG_45",
+      "TRG_181",
+      "TRG_226",
+      "G_street_TS4_Line03",
+      "G_StreetB_Logo_15",
+      "TRG_295"
+    ],
+    "HN": [
+      "Inviso_CAG_CursorKiller"
+    ]
   }
 }
