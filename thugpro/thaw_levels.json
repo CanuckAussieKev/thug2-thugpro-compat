@@ -131,7 +131,7 @@
   },
   "node_classes": {
     "_register": "TP-52",
-    "_source": "THUGPRO's installed data/pre/<level>_scripts.prx node arrays against THAW's own (<zone>_net.pak.wpc): these classes are in THUGPRO's array on every node THAW's has, with THAW's keys (the lights without ExcludeGeometry); THUGPRO's other classes (peds, cars, objects, particles, life nodes) it converts - not here",
+    "_source": "THUGPRO's installed data/pre/<level>_scripts.prx node arrays against THAW's own (<zone>_net.pak.wpc): these classes are in THUGPRO's array on every node THAW's has, with THAW's keys (the lights too, with ExcludeGeometry, key checksum 0xAF3F7288: round FIX2 compared 583 lights of 8 areas (Z_BH, Z_DT, Z_HO, Z_LV, Z_MA, Z_OI, Z_SR, Z_SV2) in which THAW's and THUGPRO's lights both hold it - every THUGPRO list is a subset of THAW's, the sectors THUGPRO's scene has, an emptied list kept as []; ours does the same with the converted scene's sectors); THUGPRO's other classes (peds, cars, objects, particles, life nodes) it converts - not here",
     "keep": [
       "climbingnode",
       "levellight",
@@ -148,11 +148,7 @@
       "cas_submesh",
       "navmesh"
     ],
-    "unset": {
-      "levellight": [
-        "ExcludeGeometry"
-      ]
-    }
+    "unset": {}
   },
   "frame_adjust": {
     "_register": "TP-3",
