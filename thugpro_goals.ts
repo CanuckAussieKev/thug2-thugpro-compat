@@ -14,7 +14,10 @@
 //     AddGoal_Race / _Competition / _MedCombo / _ProCombo, thugpro_server.qb's Add_Generic_Th4_Goals,
 //     thugpro_utils.qb's get_*_text and THUGPRO_G_* scores), added to the level's file;
 //   - not a script that names a node of THUGPRO's level our level hasn't (a goal object the goal manager would make
-//     from a missing node): reported, left out.
+//     from a missing node): reported, left out. The goal nodes a converter keeps (`nodes`) include those THUG2's
+//     scripts a taken script calls take from their generic params (THUG2's AddGoal_Skate without a version:
+//     Goal_SkateLetters_genericParams' TRG_Goal_Letter_S..E - Kona's S-K-A-T-E goal; round THPS4INTRO: a converter left
+//     them out as never created, and a Goal Attack crashed making them).
 // Names neither THUG2, THUGPRO's scripts nor the level define are reported (THUG2's interpreter: "script not found",
 // the statement false - in THUGPRO's game the same). Commands THUGPRO's own DLL adds: none of the shared levels' goal
 // scripts calls one (round TPGOALS checked them against its CFunction list); a converter given one in `engineOnly`
@@ -227,6 +230,9 @@ export function goalScripts(x: GoalInputs): GoalScripts | null {
         const code = own?.code ?? global?.code;
         if (code === undefined) continue;
         const { all, calls } = namesOf(code);
+        // (the nodes it makes: those it names and THUG2's defaults it takes - those only kept, a missing one doesn't
+        // leave the script out: Hall of Fame's THUGPRO level adds TRG_G_PS_Pro, THPS4's hasn't it)
+        const named = new Set([...all, ...thug2Defaults(x.thug2, all)]);
         const ourNodes = x.ours.nodes;
         const missing = ourNodes === null ? [] : [...all].filter((v) => theirNodes.has(v) && !ourNodes.has(v));
         if (missing.length) {
@@ -239,7 +245,7 @@ export function goalScripts(x: GoalInputs): GoalScripts | null {
             continue;
         }
         scripts.set(s, code);
-        for (const v of all) if (theirNodes.has(v)) nodes.add(v);
+        for (const v of named) if (theirNodes.has(v)) nodes.add(v);
         for (const v of all) {
             if (v === s || seen.has(v)) continue;
             if (level.scripts.has(v)) {
@@ -286,6 +292,16 @@ export function goalScripts(x: GoalInputs): GoalScripts | null {
     for (const [v, by] of unknown)
         report.push(`    ${text(v)}: defined by neither game (a no-op there too) - ${[...by].map(text).join(", ")}`);
     return { goalsScript: goals, scripts, globalsNs, names, nodes, report };
+}
+
+// The names THUG2's scripts that `names` call take from the globals they name (one step: a script's generic params
+// struct - AddGoal_Skate's Goal_SkateLetters_genericParams, its default letter nodes).
+function thug2Defaults(thug2: scriptPort.Thug2, names: ReadonlySet<number>): Set<number> {
+    const out = new Set<number>();
+    for (const v of names) {
+        for (const g of thug2.bodies.get(v) ?? []) for (const n of thug2.globalBodies.get(g) ?? []) out.add(n);
+    }
+    return out;
 }
 
 // The nodes of THUGPRO's level its goal scripts name (before our level is made: the goal pick-ups a converter keeps
