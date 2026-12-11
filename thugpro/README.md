@@ -298,7 +298,7 @@ Not THUGPRO entries: what this project changed in a source game's levels on purp
 | PC-THPS4-1 | remove | no | `open_walls` | skate shop, collision InvisColl01, its z-min faces | The shop's door open (the user, 2026-10-19; our main menu's backdrop): the invisible box's shop-side face across the door |
 | PC-THPS4-2 | remove | no | `open_walls` | skate shop, collision Object10, its invisible faces | The door open, as PC-THPS4-1: the shop's own two invisible faces across the doorway |
 | PC-THPS4-3 | set | no | `created_in_play` | skate shop, node SSO_Fence05: CreatedAtStart | The fence piece at the end of the halfpipe there at the start (THPS4's menu killed it, its practice run made it again) |
-| PC-THPS4-4 | remove | yes | `peds_cars` | College: the walkers and cars peds_cars.ts makes | Crash guard: College's node array came out null with them |
+| PC-THPS4-4 | - | retired (round C4PEDS): College's walkers and car are made as every level's - the node array no longer comes out null (THUG2's script pools are larger now: CVector 48000, not 9500, and PC-THPS4-5 / 14 shrink the array); its generic ped AI's walkers walk | - |
 | PC-THPS4-5 | remove | yes | `zero_angles` | every level: Angles (0, 0, 0) on rails and level geometry | Crash guard: THUG2's fixed script vector pool (College's array came out null); zero is the default |
 | PC-THPS4-6 | remove | yes | `never_created` | every level: made objects no brought script creates, waypoints nothing uses | Crash guard: THUG2's script heap (College) |
 | PC-THPS4-7 | - | retired (round TPPASS2-GEO): TrickObject / Cluster stay on every node as the source game and THUGPRO have them; the graffiti code tolerates a missing sector | - |
@@ -311,7 +311,7 @@ Not THUGPRO entries: what this project changed in a source game's levels on purp
 | PC-THPS4-14 | set | yes | `shared_fields` | Every node kind's common fields (all but Pos / Position / Angles / Name / Links / TriggerScript) as global structures the nodes name, `<level>_inc_<n>` - the converter's last step on the level's .qb (`nodes.shareNodeFields`), after every pass that reads nodes' own fields | Node fields shared the way THUG2's own levels do (`ncomp_*`), so big levels fit the script component / structure pools (CComponent, CStruct) |
 
 Checked: `--compat thugpro` and `--compat none` output byte-identical to before the move (75 files each; the .qb
-files by code and sorted checksum names); `--no-port-changes` keeps PC-THPS4-4 / 5 / 6 / 7 / 9 / 12 / 13 / 14. Not entries (the converter's translation of THPS4's forms into THUG2's, not
+files by code and sorted checksum names); `--no-port-changes` keeps PC-THPS4-5 / 6 / 7 / 9 / 12 / 13 / 14. Not entries (the converter's translation of THPS4's forms into THUG2's, not
 a choice that could be switched back: the source has no THUG2 form to fall back on): THPS4's animals other than
 pigeons, particle emitters, proximity nodes (their scripts run once at the start instead), goals and their pick-ups
 and peds, trigger types as THUG2's arrays, MakeSkaterGoto kept for DropIn / StartSkating1 only, standing peds' THUG2

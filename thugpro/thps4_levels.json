@@ -4402,19 +4402,6 @@
         "why": "The fence piece at the end of the halfpipe there at the start (the user, 2026-10-19: a gap there): THPS4's menu killed it and its practice run created it again"
       },
       {
-        "id": "PC-THPS4-4",
-        "op": "remove",
-        "rule": "peds_cars",
-        "required": true,
-        "target": {
-          "levels": [
-            "Sch"
-          ],
-          "nodes": "the walkers and Car_Generic01 cars peds_cars.ts makes"
-        },
-        "why": "Crash guard: with College's walker and car its node array came out null in the game (a crash loading; cause not found)"
-      },
-      {
         "id": "PC-THPS4-5",
         "op": "remove",
         "rule": "zero_angles",
