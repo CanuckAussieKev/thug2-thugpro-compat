@@ -303,6 +303,44 @@ function compactRemoved(o: thug2Col.ColObject, before: ReadonlySet<number>): voi
     o.faces = o.faces.map(([flags, terrain, a, b, c]) => [flags, terrain, index[a]!, index[b]!, index[c]!]);
 }
 
+// --- two-sided faces (round RAILFACES, the user 2026-12-12) -----------------------------------------------------------
+// THUGPRO takes one side of some two-sided collision away (a rail's curtain keeps one face of each pair): against the
+// source games that is empirically wrong - their skater is stopped from both sides, THUGPRO's rides through from the
+// side whose face is gone. The rule (TP-38): a removed face whose reverse twin (the same three vertex positions,
+// opposite winding) stays is not removed - in every mode, network games too. Faces carrying the trigger bit (kill
+// zones, gap / alarm triggers) and non-collidable faces are not part of the rule; neither are faces removed whole
+// (no twin left: their object's other faces, or both of a pair, go).
+const NON_COLLIDABLE = 0x0010;
+
+export const solidFace = (f: thug2Col.Face): boolean => (f[0] & (thug2Col.FACE_TRIGGER | NON_COLLIDABLE)) === 0;
+
+// A face's corners as a cyclic order of vertex positions, written from its smallest corner on; `reverse`: the opposite winding.
+export function cycleKey(o: thug2Col.ColObject, f: thug2Col.Face, reverse: boolean): string {
+    const corners = [f[2], f[3], f[4]].map((i) => (o.verts[i] ?? []).join(","));
+    if (reverse) corners.reverse();
+    const start = corners.indexOf([...corners].sort()[0]!);
+    return [...corners.slice(start), ...corners.slice(0, start)].join(";");
+}
+
+// Of the faces `gone` (indices) the ones that are one side of a two-sided pair: solid, the reverse twin solid and
+// staying, and no copy of the face itself staying.
+export function backFacesKept(o: thug2Col.ColObject, gone: ReadonlySet<number>): Set<number> {
+    const staying = new Map<string, number>();
+    o.faces.forEach((f, i) => {
+        if (gone.has(i) || !solidFace(f)) return;
+        const key = cycleKey(o, f, false);
+        staying.set(key, (staying.get(key) ?? 0) + 1);
+    });
+    const kept = new Set<number>();
+    for (const i of gone) {
+        const f = o.faces[i];
+        // (a face whose own copy stays - a duplicate - loses no side)
+        if (f !== undefined && solidFace(f) && staying.has(cycleKey(o, f, true)) && !staying.has(cycleKey(o, f, false)))
+            kept.add(i);
+    }
+    return kept;
+}
+
 // THUGPRO's collision edits on the converted collision (THUG1's objects, faces and vertices one for one). Returns
 // [collision, report lines].
 export function applyColEdits(col: thug2Col.ColFile, edits: LevelEdits, code: string): [thug2Col.ColFile, string[]] {
@@ -321,13 +359,19 @@ export function applyColEdits(col: thug2Col.ColFile, edits: LevelEdits, code: st
     if (faces) report.push(`TP-37 ${faces} faces' flags / terrain`);
     const drop = new Set<thug2Col.ColObject>();
     let removedFaces = 0;
+    let keptBacks = 0;
     for (const [name, e] of Object.entries(edits.collision_removed ?? {})) {
         const o = checked(objects, name, e.faces, "TP-38", code);
         if (e.remove === "all") {
             drop.add(o);
             continue;
         }
-        const gone = new Set(e.remove);
+        // (the backs of two-sided faces stay - backFacesKept)
+        const asked = new Set(e.remove);
+        const backs = backFacesKept(o, asked);
+        keptBacks += backs.size;
+        const gone = new Set([...asked].filter((i) => !backs.has(i)));
+        if (gone.size === 0) continue;
         const before = new Set(o.faces.flatMap((f) => [f[2], f[3], f[4]]));
         o.faces = o.faces.filter((_, i) => !gone.has(i));
         removedFaces += gone.size;
@@ -344,6 +388,8 @@ export function applyColEdits(col: thug2Col.ColFile, edits: LevelEdits, code: st
         rebuild(o);
     }
     if (drop.size || removedFaces) report.push(`TP-38 ${drop.size} collision objects and ${removedFaces} faces out`);
+    if (keptBacks)
+        report.push(`TP-38 ${keptBacks} faces kept: the backs of two-sided faces (THUGPRO's removal is not followed)`);
     let verts = 0;
     for (const [name, e] of Object.entries(edits.collision_reshaped ?? {})) {
         const o = checked(objects, name, e.faces, "TP-39", code);
