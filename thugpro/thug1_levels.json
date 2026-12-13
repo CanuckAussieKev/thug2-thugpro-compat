@@ -14800,16 +14800,10 @@
         "required": false,
         "target": {
           "levels": ["*"],
-          "what": "THUG1's drivable cars: THUG1's driving scripts (scripts\\game\\player_controlled_vehicle.qb, scripts\\game\\misc\\car_scripts.qb - THUG2 ships both empty, its engine and its goal_initialize_skater still drive) installed in their THUG2 form (thug2-thug1-level-converter/thug1_levels/driving.ts); every drivable car (a node whose TriggerScript reaches SetupDrivableCar) kept drivable in free skate, as a completed THUG1 save has them - the GoalManager_HasWonGoal goals around its Create counted as won (thug1_levels/drivable_cars.ts, from THUG1's data: no list)"
+          "what": "THUG1's drivable cars: THUG1's driving scripts (scripts\\game\\player_controlled_vehicle.qb, scripts\\game\\misc\\car_scripts.qb - THUG2 ships both empty, its engine and its goal_initialize_skater still drive) installed in their THUG2 form (thug2-thug1-level-converter/thug1_levels/driving.ts); every drivable car (a node whose TriggerScript reaches SetupDrivableCar) kept drivable in free skate, as a completed THUG1 save has them - the GoalManager_HasWonGoal goals around its Create counted as won, and THUGPRO's script entries (TPN-THUG1-3) that cut a car's way - its creation or its trigger script - taken back for THUG1's (thug1_levels/drivable_cars.ts, thug1_levels.ts keepsTheWay; from THUG1's data: no list)"
         },
         "why": "the user's report (2026-10-21): THUG1's Vancouver has a limousine you can drive by the SJ kill zone; ours had none (no goals: the goal condition was never true; THUGPRO emptied the car's script and VC_startup; THUG2 hasn't the driving scripts). The user's decision (2026-12-13): every THUG1 drivable car drivable in free skate, as a completed THUG1 save gives - replacing the VC limo's won_goals list; once THUG1's career is ported, free skate follows its progress",
-        "scripts": ["scripts\\game\\player_controlled_vehicle.qb", "scripts\\game\\misc\\car_scripts.qb"],
-        "overrides": {
-          "thugpro_new": [
-            {"level": "VC", "name": "TRG_drive_veh_limoScript"},
-            {"level": "VC", "name": "VC_startup"}
-          ]
-        }
+        "scripts": ["scripts\\game\\player_controlled_vehicle.qb", "scripts\\game\\misc\\car_scripts.qb"]
       }
     ]
   },
