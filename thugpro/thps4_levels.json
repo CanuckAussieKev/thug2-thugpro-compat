@@ -4425,46 +4425,6 @@
         "why": "Crash guard: THUG2's script heap didn't hold College's node array with all of them (it came out null); they are goals' pieces nothing of ours creates"
       },
       {
-        "id": "PC-THPS4-8",
-        "op": "remove",
-        "rule": "left_out_commands",
-        "required": false,
-        "target": {
-          "levels": "*",
-          "script_commands": [
-            "GoalManager_ActivateGoal",
-            "GoalManager_DeactivateGoal",
-            "GoalManager_EditGoal",
-            "GoalManager_AddGoal",
-            "GoalManager_WinGoal",
-            "GoalManager_LoseGoal",
-            "GoalManager_UnlockGoal",
-            "GoalManager_SetGoalTimer",
-            "GoalManager_UninitializeAllGoals",
-            "GoalManager_InitializeAllGoals",
-            "Create_Panel_Message",
-            "create_panel_message",
-            "create_panel_block",
-            "Create_Panel_Block",
-            "PlayCutscene",
-            "PlaySkaterCamAnim",
-            "UnpauseSkaters",
-            "SetSkaterCamAnimShouldPause",
-            "CreateScreenElement",
-            "SetScreenElementLock",
-            "DestroyScreenElement",
-            "SetScreenElementProps",
-            "RunScriptOnScreenElement",
-            "DoScreenElementMorph",
-            "setup_ped_speech",
-            "speech_box_exit",
-            "SetFlag",
-            "UnSetFlag"
-          ]
-        },
-        "why": "THPS4's goals, career, cameras and panels aren't ported: their commands left out of the scripts brought along (besides script_port's own list, shared by every port), although THUG2 has them"
-      },
-      {
         "id": "PC-THPS4-9",
         "op": "remove",
         "rule": "empty_restart_scripts",
