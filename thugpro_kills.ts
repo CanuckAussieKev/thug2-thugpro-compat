@@ -319,7 +319,7 @@ export class ThugproKills {
             const file = path.join(dir, "carry.qb");
             const out = path.join(dir, "carry.ns");
             fs.writeFileSync(file, appendScripts(Buffer.from([0]), scripts, this.names));
-            const run = spawnSync(requireNs(), ["-d", file, "-o", out]);
+            const run = spawnSync(requireNs(NS), ["-d", file, "-o", out]);
             if (run.error) return `NeverScript failed: ${run.error.message}`;
             if (!fs.existsSync(out)) return "NeverScript could not decompile it";
             const blocks = scriptBlocks(fs.readFileSync(out, "utf8"));
@@ -559,6 +559,13 @@ export function killSettings(file: Readonly<Record<string, unknown>>): { enabled
 let INSTALL: ThugproScripts | null = null;
 export function useInstall(tp: ThugproScripts | null): void {
     INSTALL = tp;
+}
+
+// The NeverScript a converter was given (its --ns; null: NEVERSCRIPT, the decomp's build, the fetched one, PATH -
+// lib/neverscript.ts). Unset, TP-76's carried scripts found no ns given only by --ns (round BATCH11).
+let NS: string | null = null;
+export function useNs(ns: string | null): void {
+    NS = ns;
 }
 
 // THUG2's script names, set by a converter from its scriptPort.Thug2 (null: THUGPRO's scripts that do something can't be
