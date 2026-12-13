@@ -23,8 +23,13 @@ translation of the network messages).
 - `profile.ts` - the profile: `load("thugpro" | "none")` (the converters' `--compat`), `portChanges`, `thugproNew`,
   `profileFile`, on [thug2-level-converter-core](https://github.com/CanuckAussieKev/thug2-level-converter-core)'s
   profile mechanism (its `compat/compat.ts`).
+- `edit_effects.ts` - the register's node edits judged by what they change: an edit that changes nothing physical
+  (a terrain; CreatedAtStart, a move, a rename, a removal or an added node of a particle system, light, drawn-only
+  geometry or a node whose start script only shows, hides or sounds things) is left out - the source game's original
+  in every mode; net-only flags act only online; physical edits as the register says. Every converter applying node
+  edits uses it.
 - `hand_edits.ts` - applies the register's node and collision edit sections (TP-32 ... TP-39) to THUG2 node arrays
-  and collision: THUG1's levels and THUG2's own.
+  and collision: THUG1's levels and THUG2's own (non-physical edits left out: `edit_effects.ts`).
 - `thugpro_nodes.ts` - reading node arrays for the comparisons with THUGPRO's levels.
 - `thugpro/scripts_hash.ts` - THUGPRO's scripts hash (TP-R12), checked against the decomp's constant.
 - `thugpro/online_levels.ts` - the levels THUGPRO plays online (TP-R14), read from its install into
@@ -56,6 +61,8 @@ listed is internal:
 
 - `profile.ts` - `PROFILES`, `load`, `portChanges`, `thugproNew`, `profileFolder`, `profileFile`,
   `profileFileToWrite` (and core's `Profile`, `Entry`, `Op`, `OPS` again).
+- `edit_effects.ts` - `physicalNode`, `flagEditApplies`, `NodeFacts` / `nodeOnlyFacts`, `NET_ONLY_FLAGS`,
+  `SOLID_CLASSES`, `VISUAL_CLASSES`, `LeftOut` (the report line).
 - `hand_edits.ts` - the register's node / collision edits: `applyNodeEdits`, `applyColEdits`, `checkEdits`, the JSON
   value form (`encode` / `decode`).
 - `thugpro_goals.ts` - TP-73, a level's goal scripts as THUGPRO's: `openThugpro` / `ThugproScripts` (THUGPRO's

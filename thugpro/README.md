@@ -17,6 +17,19 @@ against THUGPRO's install: `thug2-thaw-level-converter/thaw_levels/thugpro_compa
 from Morten1337's repositories are allowed (his permission, 2026-10-20), never copies of his
 code or level data; the values here are identifiers and offsets, measured or read, with their source given.
 
+## Physical and non-physical node edits (round BATCH10)
+
+THUGPRO's edits are for network games; an edit that changes nothing physical keeps the source game's original in
+every mode (the user, 2026-12-08 / 12-13). Every converter applying the node edit sections below judges each edit by
+what it changes (`edit_effects.ts`): a terrain (TP-15, TP-26, TP-35's TerrainType - a grind's sound and sparks) is
+never physical; a flag that acts only online (AbsentInNetGames, NetEnabled, Permanent, TrickObject) is applied - it
+shows only in a network game; CreatedAtStart, a move, a rename, a removal or an added node (TP-13, TP-14, TP-16,
+TP-17, TP-22 ... TP-24, TP-27, TP-32, TP-34, TP-35) is applied only to a physical node - a rail, restart, ped,
+vehicle, bouncy object, climbing node or path point, geometry or a model with collision faces, or a node whose start
+script does more than show, hide or sound things (core's `script_effects.ts`). The rest is left out and reported
+("THUGPRO's non-physical edits left out (the original kept)"). Collision edits (TP-18, TP-19, TP-37 ... TP-39, TP-67)
+are physical. The THAW converter's own edit code (TP-5, TP-6, TP-40) doesn't use it yet.
+
 ## Build time (persisted in the files we generate)
 
 | Id | What | Why (what travels online) | Applied in | Source |

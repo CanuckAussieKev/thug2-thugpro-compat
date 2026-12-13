@@ -30,6 +30,7 @@ import { Name, type QbValue, Struct, Vector } from "thug2-level-converter-core/l
 import * as thug2Col from "thug2-level-converter-core/level_port/thug2_col.ts";
 import { Float } from "thug2-level-converter-core/lib/numbers.ts";
 import { hex8 } from "thug2-level-converter-core/lib/text.ts";
+import { LeftOut, NET_ONLY_FLAGS, type NodeFacts, nodeOnlyFacts, physicalNode } from "./edit_effects.ts";
 
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
@@ -169,18 +170,28 @@ function setValue(n: Struct, key: string, value: Json, names: Map<number, string
 }
 
 // THUGPRO's node edits on THUG1's node array (before conversion): each edited node is a fresh copy in its place; rails
-// are appended (their Links by name). Returns report lines (per section, what was done).
+// are appended (their Links by name). Returns report lines (per section, what was done). An edit that changes nothing
+// physical is left out - the original kept in every mode (edit_effects.ts, round BATCH10): judged on the node as it was
+// before the edits, with the converter's `facts` (its collision and scripts; else what the node array alone says).
 export function applyNodeEdits(
     array: QbValue[],
     names: Map<number, string>,
     edits: LevelEdits,
     code: string,
+    facts: NodeFacts = nodeOnlyFacts(array, names),
 ): string[] {
     const index = new Map<number, number>(); // node name checksum -> its place in the array (the first)
     array.forEach((n, i) => {
         const key = n instanceof Struct ? nodeChecksum(n) : null;
         if (key !== null && !index.has(key)) index.set(key, i);
     });
+    const before = [...array]; // (the nodes as they were: what an edit changes is judged on them)
+    const leftOut = new LeftOut();
+    const physical = (name: string, entry: string): boolean => {
+        const i = index.get(checksumOf(name));
+        if (i === undefined) throw new FormatError(`${code}: ${entry} names ${name}, not a node of the level`);
+        return physicalNode(before[i] as Struct, names, facts);
+    };
     const copies = new Set<Struct>(); // (the nodes already copied: edited in place from then on)
     const node = (name: string, entry: string): Struct => {
         const i = index.get(checksumOf(name));
@@ -196,6 +207,10 @@ export function applyNodeEdits(
     const report: string[] = [];
     const moved = Object.entries(edits.moved_nodes ?? {});
     for (const [name, place] of moved) {
+        if (!physical(name, "TP-32")) {
+            leftOut.add("moved");
+            continue;
+        }
         const n = node(name, "TP-32");
         n.set("Pos", new Vector("vector", place.pos));
         n.set("Angles", new Vector("vector", place.angles));
@@ -207,8 +222,15 @@ export function applyNodeEdits(
     if (net.absent?.length || net.present?.length)
         report.push(`TP-33 net games: ${net.present?.length ?? 0} present, ${net.absent?.length ?? 0} absent`);
     const created = edits.created_at_start ?? {};
-    for (const name of created.on ?? []) setFlag(node(name, "TP-34"), "CreatedAtStart", true, names);
-    for (const name of created.off ?? []) setFlag(node(name, "TP-34"), "CreatedAtStart", false, names);
+    for (const [list, on] of [
+        [created.on ?? [], true],
+        [created.off ?? [], false],
+    ] as const) {
+        for (const name of list) {
+            if (physical(name, "TP-34")) setFlag(node(name, "TP-34"), "CreatedAtStart", on, names);
+            else leftOut.add("created at start");
+        }
+    }
     if (created.on?.length || created.off?.length)
         report.push(`TP-34 created at start: ${created.on?.length ?? 0} on, ${created.off?.length ?? 0} off`);
     const values = Object.entries(edits.node_values ?? {});
@@ -218,7 +240,19 @@ export function applyNodeEdits(
             else setValue(n, key, value, names);
         }
     };
-    for (const [name, changes] of values) change(node(name, "TP-35"), changes);
+    for (const [name, changes] of values) {
+        // (a terrain is a grind's sound and sparks; a net-only flag acts only online; any other value counts as the
+        // node's own physicality)
+        const kept: Record<string, Json> = {};
+        const solid = physical(name, "TP-35");
+        for (const [key, value] of Object.entries(changes)) {
+            const flag = key.startsWith("+") || key.startsWith("-");
+            if (!flag && key.toLowerCase() === "terraintype") leftOut.add("terrain");
+            else if (flag ? NET_ONLY_FLAGS.has(key.slice(1).toLowerCase()) || solid : solid) kept[key] = value;
+            else leftOut.add(flag ? "flag" : "value");
+        }
+        if (Object.keys(kept).length) change(node(name, "TP-35"), kept);
+    }
     if (values.length) report.push(`TP-35 values on ${values.length} nodes`);
     const rails = edits.rails ?? {};
     const reused = Object.entries(rails.reused ?? {});
@@ -263,7 +297,9 @@ export function applyNodeEdits(
     }
     if (added.length || reused.length || relinked.length)
         report.push(`TP-36 rails: ${added.length} added, ${reused.length} reused, ${relinked.length} relinked`);
-    return report.length ? [`  THUGPRO hand edits: ${report.join("; ")}`] : [];
+    const out = report.length ? [`  THUGPRO hand edits: ${report.join("; ")}`] : [];
+    if (leftOut.total) out.push(`  ${leftOut.line()}`);
+    return out;
 }
 
 // --- collision --------------------------------------------------------------------------------------------------------

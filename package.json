@@ -13,6 +13,10 @@
     "node": ">=24"
   },
   "exports": {
+    "./edit_effects.ts": {
+      "types": "./edit_effects.ts",
+      "default": "./edit_effects.js"
+    },
     "./hand_edits.ts": {
       "types": "./hand_edits.ts",
       "default": "./hand_edits.js"
