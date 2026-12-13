@@ -43846,13 +43846,9 @@
         "id": "PC-THAW-14",
         "op": "add",
         "target": {
-          "rule": "THAW's own models (data\\models\\<path>.mdl / .tex / .col / .qb) of the Vehicles listed in `models`, converted to THUG2's model files (thaw_levels.convertThawModel: scene, textures, collision, the node array's rails); their Vehicles made THUG2's mover form with that model (thaw_scripts.PortedNodes.thawModelVehicle) instead of a stand-in car"
+          "rule": "THAW's own model (data\\models\\<path>.mdl / .tex / .col / .qb) of every Vehicle and GameObject a level's nodes name, converted to THUG2's model files (thaw_levels.convertThawModel: scene, textures, collision, the node array's rails and hooks) - worked out from the nodes, no list (round THAWALL); the Vehicles kept with that model, the props as bouncy LevelObjects"
         },
-        "models": [
-          "veh\\veh_sm_ferriscar\\veh_sm_ferriscar.mdl",
-          "veh\\veh_ferry\\veh_ferry.mdl"
-        ],
-        "why": "Santa Monica's 12 ferris cars: THUG2 has no such model (they were drawn as sedans); THAW's own car carries two grind rails in its node array, which THUG2's rail manager moves with the car as the wheel turns (THAW's SM_FerrisWheelRotation locks them to it)",
+        "why": "THUG2 has none of THAW's car, prop and goal-object models (they were drawn as THUG2's sedans, or left out); THAW's own cars carry their wheels' hierarchy and some their grind rails (Santa Monica's ferris cars, which THUG2's rail manager moves with the car as the wheel turns)",
         "switch": "thaw_models"
       },
       {
