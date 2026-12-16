@@ -311,7 +311,7 @@ Not THUGPRO entries: what this project changed in a source game's levels on purp
 |---|---|---|---|---|---|
 | PC-THPS4-1 | remove | no | `open_walls` | skate shop, collision InvisColl01, its z-min faces | The shop's door open (the user, 2026-10-19; our main menu's backdrop): the invisible box's shop-side face across the door |
 | PC-THPS4-2 | remove | no | `open_walls` | skate shop, collision Object10, its invisible faces | The door open, as PC-THPS4-1: the shop's own two invisible faces across the doorway |
-| PC-THPS4-3 | set | no | `created_in_play` | skate shop, node SSO_Fence05: CreatedAtStart | The fence piece at the end of the halfpipe there at the start (THPS4's menu killed it, its practice run made it again) |
+| PC-THPS4-3 | set | no | `created_in_play` | skate shop: the practice run's state at the start - SSO_Fence05 created, SSO_Fence02 not | The level starts as THPS4's practice run sets it (its menu killed Fence05 and made Fence02; its practice run the reverse) |
 | PC-THPS4-4 | - | retired (round C4PEDS): College's walkers and car are made as every level's - the node array no longer comes out null (THUG2's script pools are larger now: CVector 48000, not 9500, and PC-THPS4-5 / 14 shrink the array); its generic ped AI's walkers walk | - |
 | PC-THPS4-5 | remove | yes | `zero_angles` | every level: Angles (0, 0, 0) on rails and level geometry | Crash guard: THUG2's fixed script vector pool (College's array came out null); zero is the default |
 | PC-THPS4-6 | remove | yes | `never_created` | every level: made objects no brought script creates, waypoints nothing uses | Crash guard: THUG2's script heap (College) |
