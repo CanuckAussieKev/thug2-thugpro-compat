@@ -1,6 +1,6 @@
 {
   "name": "thug2-thugpro-compat",
-  "version": "1.16.27",
+  "version": "1.16.28",
   "private": true,
   "type": "module",
   "description": "THUG2 THUGPRO Compatibility: the data that makes the THUG2 level converters' files agree with THUGPRO's for online play - the TP-n register, its data and the code that applies it (TypeScript, Node 24).",
@@ -54,7 +54,7 @@
     "test": "node --test \"**/*.test.ts\""
   },
   "dependencies": {
-    "thug2-level-converter-core": "git+https://git@github.com/CanuckAussieKev/thug2-level-converter-core.git#4cc535b436fc8af92b45e0838a687565b09e2299"
+    "thug2-level-converter-core": "git+https://git@github.com/CanuckAussieKev/thug2-level-converter-core.git#f9220694cb63f6c3538096b83796b48214009134"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
