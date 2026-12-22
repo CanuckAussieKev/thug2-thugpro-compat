@@ -256,7 +256,7 @@ missing is an error.
 | PC-THUG1-1 | add | kill scripts without nodename= whose trigger nodes link no restart: the restart nearest their first trigger node (THUG1 Hawaii's pool left the skater dead); one they link is left to KillSkater, as THUG1 and THUGPRO have it (round TPRULES) | no |
 | PC-THUG1-2 | set | levels without a Multiplayer restart (DJ, PH, SC...): Player1 restarts also Multiplayer / Horse | no |
 | PC-THUG1-3 | set | the first Player1 restart moved to the array's start (not where TP-31 orders the spawns) | no |
-| PC-THUG1-4 | set | DuplicateTrigger-only trigger scripts replaced by the linked node's | no |
+| PC-THUG1-4 | - | retired (round REACH-T1SCRIPTS2, the user's rule "as per the original"): DuplicateTrigger scripts stay as THUG1 has them - THUG2 runs DuplicateTrigger itself (the SkaterGap component's member) | - |
 | PC-THUG1-5 | set | restarts over nothing / over a kill zone: no network spawn; kills there sent to the nearest grounded restart | no |
 | PC-THUG1-6 | remove | animal peds (crash 0x00482BA0) | yes |
 | PC-THUG1-7 | remove | GenericNodes other than KOTH crowns (THUG1's goal nodes) | yes - **needs verification** (no crash proven) |
