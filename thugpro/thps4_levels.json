@@ -4420,7 +4420,7 @@
         "required": true,
         "target": {
           "levels": "*",
-          "nodes": "made objects not there at the start that no brought script creates, waypoints no path or script uses"
+          "nodes": "made objects not there at the start that no brought script creates (waypoints all kept since round REACH-T4NODES)"
         },
         "why": "Crash guard: THUG2's script heap didn't hold College's node array with all of them (it came out null); they are goals' pieces nothing of ours creates"
       },
