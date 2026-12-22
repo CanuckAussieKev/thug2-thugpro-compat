@@ -14578,17 +14578,6 @@
         "why": "THUG2 starts a free skate at the array's first player restart"
       },
       {
-        "id": "PC-THUG1-4",
-        "op": "set",
-        "rule": "duplicate_triggers",
-        "required": false,
-        "target": {
-          "levels": "all",
-          "what": "a trigger script that only calls DuplicateTrigger: replaced by the linked node's trigger script"
-        },
-        "why": "our script translator can't see THUG2's SkaterGap DuplicateTrigger member, so the gap would be lost"
-      },
-      {
         "id": "PC-THUG1-5",
         "op": "set",
         "rule": "ground_restarts",
