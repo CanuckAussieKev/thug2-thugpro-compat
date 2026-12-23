@@ -25,6 +25,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { findArchive } from "thug2-level-converter-core/level_port/archive_files.ts";
 import * as prx from "thug2-level-converter-core/level_port/prx.ts";
 import * as qb from "thug2-level-converter-core/level_port/qb.ts";
 import { Name, type QbValue, Struct } from "thug2-level-converter-core/level_port/qb.ts";
@@ -114,7 +115,7 @@ export class ThugproScripts {
         const pre = findCaseless(root, "data", "pre");
         if (pre === null) throw new Error(`no data\\pre in ${root}`);
         this.pre = pre;
-        const archive = findCaseless(pre, GLOBAL_ARCHIVE);
+        const archive = findArchive(pre, GLOBAL_ARCHIVE);
         if (archive === null) throw new Error(`no ${GLOBAL_ARCHIVE} in ${pre}`);
         const files = [...prx.entries(archive, (n) => n.toLowerCase().endsWith(".qb"))];
         this.global = readDefs(files);
@@ -152,7 +153,7 @@ export class ThugproScripts {
             const w = want.toLowerCase().replaceAll("/", "\\");
             let found: Buffer | null = null;
             for (const a of archives) {
-                const f = findCaseless(this.pre, a);
+                const f = findArchive(this.pre, a);
                 if (f === null) continue;
                 for (const [, d] of prx.entries(f, (x) => x.toLowerCase().replaceAll("/", "\\") === w)) {
                     found = d;

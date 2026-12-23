@@ -15,6 +15,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { archivesIn } from "thug2-level-converter-core/level_port/archive_files.ts";
 import * as prx from "thug2-level-converter-core/level_port/prx.ts";
 import * as qb from "thug2-level-converter-core/level_port/qb.ts";
 import { Name, Struct } from "thug2-level-converter-core/level_port/qb.ts";
@@ -38,10 +39,7 @@ const norm = (name: string): string => name.toLowerCase().replaceAll("/", "\\").
 // A file of THUGPRO's data\pre archives (the first archive in name order having it), or null.
 function archived(pre: string, name: string): Buffer | null {
     const want = norm(name);
-    const archives = fs
-        .readdirSync(pre)
-        .filter((f) => f.toLowerCase().endsWith(".prx"))
-        .sort();
+    const archives = archivesIn(pre, ".prx").sort();
     for (const archive of archives) {
         for (const [, data] of prx.entries(path.join(pre, archive), (n) => norm(n) === want)) return data;
     }
