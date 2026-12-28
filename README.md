@@ -67,7 +67,8 @@ listed is internal:
   value form (`encode` / `decode`).
 - `thugpro_goals.ts` - TP-73, a level's goal scripts as THUGPRO's: `openThugpro` / `ThugproScripts` (THUGPRO's
   install read once), `goalScripts`, `goalSettings` (the register's `goal_scripts` switch), `replaceScripts`,
-  `rawScripts`, `namesOf`.
+  `rawScripts`, `namesOf`; TP-80, the THUGPRO scripts a brought THUGPRO script or value calls: `thugproCallees`,
+  `calleesReport`.
 - `thugpro_nodes.ts` - node array helpers: `nodeArray`, `nameOf`, `position`, `maxDiff`, `TOLERANCE`, `compactJson`.
 - `thugpro/online_levels.ts` - THUGPRO's online levels (TP-R14): `thugproLevelLoads` (their load scripts' checksums;
   none with `--compat none`), `readInstall`, `onlineLevels`, `OnlineLevel`.

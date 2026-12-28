@@ -191,16 +191,80 @@ export interface GoalScripts {
 }
 
 // TP-73: the level's goal scripts as THUGPRO's (see the header). null: THUGPRO has no goals_script for the level, or
-// doesn't define it.
+// doesn't define it. The goals_script and everything it reaches: thugproCallees (TP-80's closure, the one rule for every
+// THUGPRO script brought).
 export function goalScripts(x: GoalInputs): GoalScripts | null {
     const goals = x.thugpro.goalsScript(x.key);
-    const files = x.thugpro.levelFiles(x.key);
-    if (goals === null || files === null) return null;
+    if (goals === null) return null;
+    const c = thugproCallees({ ...x, start: [qb.checksum(goals)] });
+    if (c === null || !c.inLevel(qb.checksum(goals))) return null;
+    const report = [`  TP-73 THUGPRO's goals (${goals}): ${c.scripts.size} scripts, ${c.globals.size} values`];
+    if (c.globalScripts.length)
+        report.push(`    THUGPRO's global scripts added: ${c.globalScripts.map(c.text).join(", ")}`);
+    for (const l of c.leftOut) report.push(`    left out: ${l}`);
+    for (const [v, by] of c.unknown)
+        report.push(
+            `    ${c.text(v)}: defined by neither game (a no-op there too) - ${[...by].map(c.text).join(", ")}`,
+        );
+    return { goalsScript: goals, scripts: c.scripts, globalsNs: c.globalsNs, names: c.names, nodes: c.nodes, report };
+}
+
+// NOT ORIGINAL - TP-80 (round TPCALLEES, 2026-12-28): the scripts a THUGPRO script we bring calls, by reference, as
+// THUGPRO's game has them. A THUGPRO script brought into one of our files (TP-73's goals_script, the converters'
+// thugpro_new scripts - TPN-THAW-4 / -5, TPN-THUG1-3 - and the scripts and values of THUGPRO's files brought whole,
+// TPN-THUG1-4's <level>_thugpro.qb) runs in our game as in THUGPRO's (the same engine), so what it calls is what
+// THUGPRO's game would find: every name it uses that neither THUG2 nor that file's scope defines is resolved in
+// THUGPRO's files - its level's files first, then thugpro_qb.prx - and brought too, with what that one uses, until
+// nothing is left: THUGPRO's scripts, and its global values THUG2 hasn't. Everything brought goes into the file of the
+// script that called it, so it has exactly its caller's scope (a level's .qb: that level, the modes it is loaded in; a
+// file brought whole: wherever that file loads). A name defined in the scope already is the scope's (our translation,
+// THUG2's command, script or value): never replaced. As TP-73 always did:
+//   - a script naming a node of THUGPRO's level our level hasn't is left out (the goal manager or a Create would make a
+//     missing object; a statement on one runs on the skater), reported;
+//   - a script calling a command THUGPRO's DLL adds (`engineOnly`) is left out, reported;
+//   - a name called that THUGPRO, THUG2 and the scope all lack is reported (THUG2's interpreter: "script not found", the
+//     statement false - THUGPRO's game the same: TP-73's class, the undefined-names gate's allow file).
+// Read from the user's THUGPRO install when converting: nothing of THUGPRO's stored in a repository.
+export interface CalleeInputs {
+    thugpro: ThugproScripts;
+    key: string | null; // THUGPRO's level key (its load script without Load_), or null: thugpro_qb.prx only
+    thug2: scriptPort.Thug2; // THUG2's commands, scripts and globals
+    // what the scope of the file the scripts go into defines (nodes null: not checked - goalNodes)
+    ours: { scripts: ReadonlySet<number>; nodes: ReadonlySet<number> | null; globals?: ReadonlySet<number> };
+    start?: readonly number[]; // names to take from THUGPRO's files (TP-73: the goals_script)
+    brought?: ReadonlyMap<number, Uint8Array>; // THUGPRO's scripts already in the file (what they use is followed)
+    values?: readonly QbValue[]; // THUGPRO's global values already in the file (the names in them are followed)
+    engineOnly?: ReadonlySet<number>; // commands THUGPRO's DLL adds (a script calling one is left out)
+}
+
+export interface Callees {
+    scripts: Map<number, Buffer>; // name -> THUGPRO's compiled script, to append (`start` included)
+    globals: Map<number, QbValue>; // THUGPRO's global values the scripts name that THUG2 hasn't
+    globalsNs: string; // those as NeverScript
+    globalScripts: number[]; // the scripts taken from thugpro_qb.prx (not the level's files)
+    names: Map<number, string>; // checksum names for the scripts' bytes
+    nodes: Set<number>; // THUGPRO's level nodes the taken scripts name
+    leftOut: string[];
+    unknown: Map<number, Set<number>>; // a name called that nobody defines -> the scripts calling it
+    text: (v: number) => string;
+    inLevel: (v: number) => boolean; // a script THUGPRO's level files define
+}
+
+// The names in a value (a structure's, an array's).
+function valueNames(y: QbValue, out: number[] = []): number[] {
+    if (y instanceof Name) out.push(y.value);
+    else if (Array.isArray(y)) for (const z of y) valueNames(z, out);
+    else if (y instanceof Struct) for (const [, z] of y.entries) valueNames(z, out);
+    return out;
+}
+
+// TP-80 (above). null: `key` names a level THUGPRO hasn't.
+export function thugproCallees(x: CalleeInputs): Callees | null {
+    const files = x.key === null ? [] : x.thugpro.levelFiles(x.key);
+    if (files === null) return null;
     const level = readDefs(files);
     const names = new Map([...x.thugpro.global.names, ...x.thugpro.levelNames, ...level.names]);
     const text = (v: number): string => names.get(v) ?? `#${v.toString(16).padStart(8, "0")}`;
-    const root = qb.checksum(goals);
-    if (!level.scripts.has(root)) return null;
     // THUGPRO's level nodes (a name of one our level hasn't: the script left out)
     const theirNodes = new Set<number>();
     for (const [f, d] of files) {
@@ -215,13 +279,36 @@ export function goalScripts(x: GoalInputs): GoalScripts | null {
     }
     const thug2Has = (v: number): boolean =>
         x.thug2.cfuncs.has(v) || x.thug2.members.has(v) || x.thug2.scripts.has(v) || x.thug2.globals.has(v);
+    const oursHas = (v: number): boolean => x.ours.scripts.has(v) || (x.ours.globals?.has(v) ?? false);
     const scripts = new Map<number, Buffer>();
     const globals = new Map<number, QbValue>();
     const nodes = new Set<number>();
     const unknown = new Map<number, Set<number>>(); // command -> the scripts calling it
     const leftOut: string[] = [];
-    const queue = [root];
-    const seen = new Set<number>();
+    const queue = [...(x.start ?? [])];
+    const seen = new Set<number>(x.brought?.keys() ?? []);
+    // (a name a script or value of THUGPRO's uses: THUGPRO's script or value it is, when the scope hasn't it)
+    const follow = (v: number, by: number | null, calls: ReadonlySet<number>): void => {
+        if (seen.has(v) || (by !== null && v === by)) return;
+        if (level.scripts.has(v)) {
+            if (!oursHas(v)) queue.push(v);
+        } else if (thug2Has(v) || oursHas(v)) {
+            // (THUG2's own, or the scope's)
+        } else if (x.thugpro.global.scripts.has(v)) {
+            queue.push(v);
+        } else if (x.thugpro.global.globals.has(v) && !level.globals.has(v)) {
+            globals.set(v, x.thugpro.global.globals.get(v)!.value);
+        } else if (by !== null && calls.has(v) && !level.globals.has(v)) {
+            const list = unknown.get(v) ?? new Set();
+            list.add(by);
+            unknown.set(v, list);
+        }
+    };
+    for (const [s, code] of x.brought ?? []) {
+        const { all, calls } = namesOf(code);
+        for (const v of all) follow(v, s, calls);
+    }
+    for (const value of x.values ?? []) for (const v of valueNames(value)) follow(v, null, new Set());
     while (queue.length) {
         const s = queue.shift()!;
         if (seen.has(s)) continue;
@@ -247,36 +334,15 @@ export function goalScripts(x: GoalInputs): GoalScripts | null {
         }
         scripts.set(s, code);
         for (const v of named) if (theirNodes.has(v)) nodes.add(v);
-        for (const v of all) {
-            if (v === s || seen.has(v)) continue;
-            if (level.scripts.has(v)) {
-                if (!x.ours.scripts.has(v)) queue.push(v);
-            } else if (thug2Has(v) || x.ours.scripts.has(v)) {
-                // (THUG2's own, or our level's)
-            } else if (x.thugpro.global.scripts.has(v)) {
-                queue.push(v);
-            } else if (x.thugpro.global.globals.has(v) && !level.globals.has(v)) {
-                globals.set(v, x.thugpro.global.globals.get(v)!.value);
-            } else if (calls.has(v) && !level.globals.has(v)) {
-                const by = unknown.get(v) ?? new Set();
-                by.add(s);
-                unknown.set(v, by);
-            }
-        }
+        for (const v of all) follow(v, s, calls);
     }
     // (a value naming another THUGPRO global: that one too - THUGPRO_G_AmScore = THUGPRO_G_HighScore)
     for (let changed = true; changed; ) {
         changed = false;
         for (const v of [...globals.values()]) {
-            const refs: number[] = [];
-            const walk = (y: QbValue): void => {
-                if (y instanceof Name) refs.push(y.value);
-                else if (Array.isArray(y)) for (const z of y) walk(z);
-                else if (y instanceof Struct) for (const [, z] of y.entries) walk(z);
-            };
-            walk(v);
-            for (const r of refs) {
-                if (globals.has(r) || thug2Has(r) || !x.thugpro.global.globals.has(r)) continue;
+            for (const r of valueNames(v)) {
+                if (globals.has(r) || thug2Has(r) || x.ours.globals?.has(r) || !x.thugpro.global.globals.has(r))
+                    continue;
                 globals.set(r, x.thugpro.global.globals.get(r)!.value);
                 changed = true;
             }
@@ -286,13 +352,24 @@ export function goalScripts(x: GoalInputs): GoalScripts | null {
         .sort((a, b) => a[0] - b[0])
         .map(([k, v]) => `${text(k)} = ${qb.toNs(v, names)}\n`)
         .join("");
-    const report = [`  TP-73 THUGPRO's goals (${goals}): ${scripts.size} scripts, ${globals.size} values`];
-    const helpers = [...scripts.keys()].filter((s) => !level.scripts.has(s));
-    if (helpers.length) report.push(`    THUGPRO's global scripts added: ${helpers.map(text).join(", ")}`);
-    for (const l of leftOut) report.push(`    left out: ${l}`);
-    for (const [v, by] of unknown)
-        report.push(`    ${text(v)}: defined by neither game (a no-op there too) - ${[...by].map(text).join(", ")}`);
-    return { goalsScript: goals, scripts, globalsNs, names, nodes, report };
+    const globalScripts = [...scripts.keys()].filter((s) => !level.scripts.has(s));
+    const inLevel = (v: number): boolean => level.scripts.has(v);
+    return { scripts, globals, globalsNs, globalScripts, names, nodes, leftOut, unknown, text, inLevel };
+}
+
+// The report lines of a TP-80 closure (`what`: the scripts it was made for).
+export function calleesReport(what: string, c: Callees): string[] {
+    if (!c.scripts.size && !c.globals.size && !c.leftOut.length && !c.unknown.size) return [];
+    const out = [
+        `  TP-80 the scripts ${what} call, as THUGPRO's: ${c.scripts.size} scripts, ${c.globals.size} values` +
+            (c.scripts.size || c.globals.size
+                ? ` (${[...c.scripts.keys(), ...c.globals.keys()].map(c.text).join(", ")})`
+                : ""),
+    ];
+    for (const l of c.leftOut) out.push(`    left out: ${l}`);
+    for (const [v, by] of c.unknown)
+        out.push(`    ${c.text(v)}: defined by neither game (a no-op there too) - ${[...by].map(c.text).join(", ")}`);
+    return out;
 }
 
 // The names THUG2's scripts that `names` call take from the globals they name (one step: a script's generic params
