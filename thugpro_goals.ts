@@ -258,6 +258,37 @@ function valueNames(y: QbValue, out: number[] = []): number[] {
     return out;
 }
 
+// The names the installed data overlay's start-up files define (`<game>\thug2-decomp-data\scripts\**\*.qb`, which the
+// game loads at start beside qb_scripts.prx): their scripts and their globals. Empty when there's no overlay yet - the
+// overlay-names gate of make_menu_level then reports a level file defining one of them.
+const overlayNames = new Map<string, Set<number>>();
+function overlayStartNames(game: string | undefined): ReadonlySet<number> {
+    if (game === undefined) return new Set();
+    const known = overlayNames.get(game);
+    if (known !== undefined) return known;
+    const out = new Set<number>();
+    const data = findCaseless(game, "thug2-decomp-data");
+    const scripts = data === null ? null : findCaseless(data, "scripts");
+    const walk = (dir: string): void => {
+        for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+            const p = path.join(dir, e.name);
+            if (e.isDirectory()) walk(p);
+            else if (e.name.toLowerCase().endsWith(".qb")) {
+                const bytes = fs.readFileSync(p);
+                try {
+                    for (const k of rawScripts(bytes).keys()) out.add(k);
+                    for (const [k] of new qb.QbFile(bytes, e.name, true).globals) out.add(k.value);
+                } catch {
+                    // (a file the readers can't take)
+                }
+            }
+        }
+    };
+    if (scripts !== null) walk(scripts);
+    overlayNames.set(game, out);
+    return out;
+}
+
 // TP-80 (above). null: `key` names a level THUGPRO hasn't.
 export function thugproCallees(x: CalleeInputs): Callees | null {
     const files = x.key === null ? [] : x.thugpro.levelFiles(x.key);
@@ -277,8 +308,13 @@ export function thugproCallees(x: CalleeInputs): Callees | null {
             // (not a node array file)
         }
     }
+    // (THUG2's own, or what a start-up file defines - a level's file defining one of those replaces it and its unload
+    // takes it away: make_menu_level's overlay-names gate. Round TPCALLEES: the installed data overlay's scripts\ files
+    // count - New York's goal_comp_enter_area / _leave_area (its goal_competition.qb), the SERVER_LEVEL_CHANGE_<n>_ON
+    // host flags (its cheats.qb, TP-R17's own numbers): THUGPRO's copies of those names were brought into the level files)
+    const overlay = overlayStartNames(x.thug2.root);
     const thug2Has = (v: number): boolean =>
-        x.thug2.cfuncs.has(v) || x.thug2.members.has(v) || x.thug2.scripts.has(v) || x.thug2.globals.has(v);
+        x.thug2.cfuncs.has(v) || x.thug2.members.has(v) || x.thug2.startUpDefines(v) || overlay.has(v);
     const oursHas = (v: number): boolean => x.ours.scripts.has(v) || (x.ours.globals?.has(v) ?? false);
     const scripts = new Map<number, Buffer>();
     const globals = new Map<number, QbValue>();

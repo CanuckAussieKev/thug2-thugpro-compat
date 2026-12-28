@@ -32,17 +32,31 @@ function inputs(theirs: Buffer[], values: [string, number][], over: Partial<Call
         globals: new Map(),
         bodies: new Map(),
         globalBodies: new Map(),
+        startUpDefines(this: { scripts: Set<number>; start: Set<number> }, v: number) {
+            return this.scripts.has(v) || this.start.has(v);
+        },
+        // (what the overlay's start-up files define)
+        start: new Set([checksum("OverlayValue")]),
     } as unknown as scriptPort.Thug2;
     return { thugpro, key: null, thug2, ours: { scripts: new Set(), nodes: null }, ...over };
 }
 
-test("a brought script's THUGPRO callees come with it, closed over; THUG2's and the scope's stay", () => {
-    const brought = new Map([[checksum("Brought"), script("Brought", "TpA", "Thug2Own", "Ours", "Wait", "TpValue")]]);
+test("a brought script's THUGPRO callees come with it, closed over; THUG2's, the overlay's start-up files' and the scope's stay", () => {
+    const brought = new Map([
+        [checksum("Brought"), script("Brought", "TpA", "Thug2Own", "Ours", "Wait", "TpValue", "OverlayValue")],
+    ]);
     const c = thugproCallees(
-        inputs([script("TpA", "TpB"), script("TpB", "Wait"), script("Ours")], [["TpValue", 3]], {
-            brought,
-            ours: { scripts: new Set([checksum("Ours")]), nodes: null },
-        }),
+        inputs(
+            [script("TpA", "TpB"), script("TpB", "Wait"), script("Ours")],
+            [
+                ["TpValue", 3],
+                ["OverlayValue", 4],
+            ],
+            {
+                brought,
+                ours: { scripts: new Set([checksum("Ours")]), nodes: null },
+            },
+        ),
     )!;
     assert.deepEqual([...c.scripts.keys()].sort(), [checksum("TpA"), checksum("TpB")].sort());
     assert.deepEqual([...c.globals.keys()], [checksum("TpValue")]);
