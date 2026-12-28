@@ -69,6 +69,9 @@ listed is internal:
   install read once), `goalScripts`, `goalSettings` (the register's `goal_scripts` switch), `replaceScripts`,
   `rawScripts`, `namesOf`; TP-80, the THUGPRO scripts a brought THUGPRO script or value calls: `thugproCallees`,
   `calleesReport`.
+- `net_scope.ts` - THUGPRO's version of a source script in network games only: `netSplit` (the source's kept as
+  `<SOURCE>_<name>`, THUGPRO's as `THUGPRO_<name>`, `<name>` an `if InNetGame` dispatcher), `netDispatcher`,
+  `renamedScript`.
 - `thugpro_nodes.ts` - node array helpers: `nodeArray`, `nameOf`, `position`, `maxDiff`, `TOLERANCE`, `compactJson`.
 - `thugpro/online_levels.ts` - THUGPRO's online levels (TP-R14): `thugproLevelLoads` (their load scripts' checksums;
   none with `--compat none`), `readInstall`, `onlineLevels`, `OnlineLevel`.

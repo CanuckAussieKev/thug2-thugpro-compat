@@ -70,6 +70,27 @@ test("a call THUGPRO defines nowhere is reported, not brought", () => {
     assert.deepEqual([...c.unknown.keys()], [checksum("DllCommand")]);
 });
 
+test("a call THUGPRO defines nowhere that the source game defines is the source's (round TPCALLEES 2)", () => {
+    const brought = new Map([[checksum("Brought"), script("Brought", "SourceOwn")]]);
+    const sourceDefines = (v: number): "script" | "global" | null =>
+        v === checksum("SourceOwn") ? "script" : v === checksum("SourceValue") ? "global" : null;
+    // (whether the scope has it yet or not: the converter brings the source's translation)
+    for (const ours of [new Set<number>(), new Set([checksum("SourceOwn")])]) {
+        const c = thugproCallees(inputs([], [], { brought, sourceDefines, ours: { scripts: ours, nodes: null } }))!;
+        assert.equal(c.scripts.size, 0);
+        assert.equal(c.unknown.size, 0);
+        assert.deepEqual([...c.fromSource.keys()], [checksum("SourceOwn")]);
+    }
+    // (a global of the source's the scripts use)
+    const usesValue = new Map([[checksum("Brought"), script("Brought", "SourceValue")]]);
+    const g = thugproCallees(inputs([], [], { brought: usesValue, sourceDefines }))!;
+    assert.deepEqual([...g.fromSource.keys()], [checksum("SourceValue")]);
+    // (THUGPRO's own of the name wins: TP-80 as before)
+    const c = thugproCallees(inputs([script("SourceOwn")], [], { brought, sourceDefines }))!;
+    assert.deepEqual([...c.scripts.keys()], [checksum("SourceOwn")]);
+    assert.equal(c.fromSource.size, 0);
+});
+
 test("a callee calling a command of THUGPRO's DLL is left out", () => {
     const brought = new Map([[checksum("Brought"), script("Brought", "TpA")]]);
     const c = thugproCallees(

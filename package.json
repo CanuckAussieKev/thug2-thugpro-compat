@@ -21,6 +21,10 @@
       "types": "./hand_edits.ts",
       "default": "./hand_edits.js"
     },
+    "./net_scope.ts": {
+      "types": "./net_scope.ts",
+      "default": "./net_scope.js"
+    },
     "./profile.ts": {
       "types": "./profile.ts",
       "default": "./profile.js"

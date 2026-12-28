@@ -235,6 +235,9 @@ export interface CalleeInputs {
     brought?: ReadonlyMap<number, Uint8Array>; // THUGPRO's scripts already in the file (what they use is followed)
     values?: readonly QbValue[]; // THUGPRO's global values already in the file (the names in them are followed)
     engineOnly?: ReadonlySet<number>; // commands THUGPRO's DLL adds (a script calling one is left out)
+    // (round TPCALLEES 2) what the source game's own files define a name as: a script THUGPRO's scripts call or a global
+    // they use that THUGPRO defines nowhere is the source's (`fromSource` - the converter brings its own translation)
+    sourceDefines?: (name: number) => "script" | "global" | null;
 }
 
 export interface Callees {
@@ -246,6 +249,7 @@ export interface Callees {
     nodes: Set<number>; // THUGPRO's level nodes the taken scripts name
     leftOut: string[];
     unknown: Map<number, Set<number>>; // a name called that nobody defines -> the scripts calling it
+    fromSource: Map<number, Set<number>>; // a name THUGPRO defines nowhere and the source game does -> its callers
     text: (v: number) => string;
     inLevel: (v: number) => boolean; // a script THUGPRO's level files define
 }
@@ -320,12 +324,34 @@ export function thugproCallees(x: CalleeInputs): Callees | null {
     const globals = new Map<number, QbValue>();
     const nodes = new Set<number>();
     const unknown = new Map<number, Set<number>>(); // command -> the scripts calling it
+    const fromSource = new Map<number, Set<number>>();
+    const noted = (into: Map<number, Set<number>>, v: number, by: number): void => {
+        const list = into.get(v) ?? new Set();
+        list.add(by);
+        into.set(v, list);
+    };
     const leftOut: string[] = [];
     const queue = [...(x.start ?? [])];
     const seen = new Set<number>(x.brought?.keys() ?? []);
     // (a name a script or value of THUGPRO's uses: THUGPRO's script or value it is, when the scope hasn't it)
     const follow = (v: number, by: number | null, calls: ReadonlySet<number>): void => {
         if (seen.has(v) || (by !== null && v === by)) return;
+        // (round TPCALLEES 2: called - or used, for a global -, THUGPRO's scripts define it nowhere and the source game's do:
+        // the source's own, whether the scope has it yet or not - Santa Cruz's SZ_Natas_Meters_Message and MetersBusted,
+        // THAW's z_sz_scripts.qb)
+        const sourceKind = by === null ? null : (x.sourceDefines?.(v) ?? null);
+        if (
+            by !== null &&
+            (sourceKind === "global" || (sourceKind === "script" && calls.has(v))) &&
+            !level.scripts.has(v) &&
+            !level.globals.has(v) &&
+            !x.thugpro.global.scripts.has(v) &&
+            !x.thugpro.global.globals.has(v) &&
+            !thug2Has(v)
+        ) {
+            noted(fromSource, v, by);
+            return;
+        }
         if (level.scripts.has(v)) {
             if (!oursHas(v)) queue.push(v);
         } else if (thug2Has(v) || oursHas(v)) {
@@ -335,9 +361,7 @@ export function thugproCallees(x: CalleeInputs): Callees | null {
         } else if (x.thugpro.global.globals.has(v) && !level.globals.has(v)) {
             globals.set(v, x.thugpro.global.globals.get(v)!.value);
         } else if (by !== null && calls.has(v) && !level.globals.has(v)) {
-            const list = unknown.get(v) ?? new Set();
-            list.add(by);
-            unknown.set(v, list);
+            noted(unknown, v, by);
         }
     };
     for (const [s, code] of x.brought ?? []) {
@@ -390,12 +414,12 @@ export function thugproCallees(x: CalleeInputs): Callees | null {
         .join("");
     const globalScripts = [...scripts.keys()].filter((s) => !level.scripts.has(s));
     const inLevel = (v: number): boolean => level.scripts.has(v);
-    return { scripts, globals, globalsNs, globalScripts, names, nodes, leftOut, unknown, text, inLevel };
+    return { scripts, globals, globalsNs, globalScripts, names, nodes, leftOut, unknown, fromSource, text, inLevel };
 }
 
 // The report lines of a TP-80 closure (`what`: the scripts it was made for).
 export function calleesReport(what: string, c: Callees): string[] {
-    if (!c.scripts.size && !c.globals.size && !c.leftOut.length && !c.unknown.size) return [];
+    if (!c.scripts.size && !c.globals.size && !c.leftOut.length && !c.unknown.size && !c.fromSource.size) return [];
     const out = [
         `  TP-80 the scripts ${what} call, as THUGPRO's: ${c.scripts.size} scripts, ${c.globals.size} values` +
             (c.scripts.size || c.globals.size
@@ -403,6 +427,10 @@ export function calleesReport(what: string, c: Callees): string[] {
                 : ""),
     ];
     for (const l of c.leftOut) out.push(`    left out: ${l}`);
+    for (const [v, by] of c.fromSource)
+        out.push(
+            `    ${c.text(v)}: THUGPRO defines it nowhere - the source game's own - ${[...by].map(c.text).join(", ")}`,
+        );
     for (const [v, by] of c.unknown)
         out.push(`    ${c.text(v)}: defined by neither game (a no-op there too) - ${[...by].map(c.text).join(", ")}`);
     return out;
