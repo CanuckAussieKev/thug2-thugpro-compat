@@ -1,5 +1,13 @@
 {
   "_comment": "THUGPRO compatibility for the THUG1 level ports (thug2-thug1-level-converter/thug1_levels). Each entry is registered in README.md here (TP-30 level_names, TP-31 spawns, TP-32 ... TP-39 THUGPRO's other hand edits: moved_nodes, net_presence, created_at_start, node_values, rails, face_values, collision_removed, collision_reshaped - their form: thug2-thug1-level-converter/thug1_levels/hand_edits.ts). spawns and TP-32 ... TP-39 are written by `node tools/pipeline/run.ts thug1_levels/thugpro_compare.ts --extract-thugpro`, never by hand. Online a level is known only by its load script's checksum (messages 0x46 / 0x33). The other THUG1 levels are named by THUG1's own Levels.qb (Load_NJ...) - THUG1 data, no entry. Read by compat/compat.ts; `thug1_levels.ts convert --compat none` leaves all of it out but port_changes (ours, not THUGPRO's). thugpro_new (TPN-THUG1-1 ... 4): what is new in THUGPRO, by reference (README: New in THUGPRO); port_changes (PC-THUG1-n): our own changes (README: Our own changes).",
+  "scopes": {
+    "_note": "Which sections act outside network games (profile.ts load('free-skate')): identity - what a level has one of, whatever the mode (its name, its frame, its files' form); restarts - THUGPRO's restarts (of a section that also edits other nodes, the edits to Restart nodes only); kill_zones; thugpro_new - the register rows of its entries that are restarts or kill zones. Every other section: network games only.",
+    "identity": ["level_names"],
+    "restarts": ["spawns", "moved_nodes", "created_at_start", "node_values"],
+    "kill_zones": ["kill_zones"],
+    "thugpro_new": [],
+    "network": ["net_presence", "rails", "face_values", "collision_removed", "collision_reshaped", "goal_scripts", "net_trigger_scripts_off"]
+  },
   "level_names": {"_register": "TP-30", "SE": "hh"},
   "spawns": {
     "_register": "TP-31",

@@ -64,3 +64,26 @@ test("applyNodeEdits: non-physical edits left out, the original kept; physical o
     assert.equal((array[2] as Struct).get("TerrainType"), undefined);
     assert.ok(report.some((l) => l.includes("non-physical edits left out") && l.includes("2 created at start")));
 });
+
+test("applyNodeEdits: free skate gets the edits to restarts only (round NETSCOPE)", () => {
+    const array = [
+        node("Door", "LevelObject", [], ["CreatedAtStart"]),
+        node("Start", "Restart", [], ["CreatedAtStart"]),
+    ];
+    const report = applyNodeEdits(
+        array,
+        names,
+        {
+            restartsOnly: true,
+            created_at_start: { off: ["Door", "Start"] },
+            node_values: { Door: { "+NoReplay": true }, Start: { Type: "UserDefined" } },
+        },
+        "T",
+        nodeOnlyFacts(array, names),
+    );
+    const [door, start] = array as Struct[];
+    assert.ok(door!.hasFlag("CreatedAtStart") && !door!.hasFlag("NoReplay"));
+    assert.ok(!start!.hasFlag("CreatedAtStart"));
+    assert.equal((start!.get("Type") as Name).value, checksum("UserDefined"));
+    assert.ok(report.length > 0);
+});

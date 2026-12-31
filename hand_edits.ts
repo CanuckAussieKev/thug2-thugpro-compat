@@ -30,7 +30,7 @@ import { Name, type QbValue, Struct, Vector } from "thug2-level-converter-core/l
 import * as thug2Col from "thug2-level-converter-core/level_port/thug2_col.ts";
 import { Float } from "thug2-level-converter-core/lib/numbers.ts";
 import { hex8 } from "thug2-level-converter-core/lib/text.ts";
-import { LeftOut, NET_ONLY_FLAGS, type NodeFacts, nodeOnlyFacts, physicalNode } from "./edit_effects.ts";
+import { LeftOut, NET_ONLY_FLAGS, type NodeFacts, nodeOnlyFacts, physicalNode, restartNode } from "./edit_effects.ts";
 
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
@@ -73,9 +73,10 @@ export interface LevelEdits {
     face_values?: Record<string, FaceValues>;
     collision_removed?: Record<string, ColRemoval>;
     collision_reshaped?: Record<string, ColReshape>;
+    restartsOnly?: boolean; // (profile "free-skate": the node edits to Restart nodes only - round NETSCOPE)
 }
 
-export type Section = keyof LevelEdits;
+export type Section = Exclude<keyof LevelEdits, "restartsOnly">;
 
 // The sections and their register entries, in the order they are applied.
 export const SECTIONS: readonly (readonly [Section, string, string])[] = [
@@ -190,7 +191,8 @@ export function applyNodeEdits(
     const physical = (name: string, entry: string): boolean => {
         const i = index.get(checksumOf(name));
         if (i === undefined) throw new FormatError(`${code}: ${entry} names ${name}, not a node of the level`);
-        return physicalNode(before[i] as Struct, names, facts);
+        const node = before[i] as Struct;
+        return edits.restartsOnly ? restartNode(node) : physicalNode(node, names, facts);
     };
     const copies = new Set<Struct>(); // (the nodes already copied: edited in place from then on)
     const node = (name: string, entry: string): Struct => {
@@ -248,7 +250,8 @@ export function applyNodeEdits(
         for (const [key, value] of Object.entries(changes)) {
             const flag = key.startsWith("+") || key.startsWith("-");
             if (!flag && key.toLowerCase() === "terraintype") leftOut.add("terrain");
-            else if (flag ? NET_ONLY_FLAGS.has(key.slice(1).toLowerCase()) || solid : solid) kept[key] = value;
+            else if (solid || (flag && !edits.restartsOnly && NET_ONLY_FLAGS.has(key.slice(1).toLowerCase())))
+                kept[key] = value;
             else leftOut.add(flag ? "flag" : "value");
         }
         if (Object.keys(kept).length) change(node(name, "TP-35"), kept);

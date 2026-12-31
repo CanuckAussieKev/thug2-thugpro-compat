@@ -1,5 +1,13 @@
 {
   "_comment": "THUGPRO compatibility for the THPS3 level ports (thug2-thps3-level-converter/thps3_levels), approved by the user 2026-10-20. Each entry is registered in README.md here (TP-10 .. TP-19). Capture the flag is decided on the server against its own flags; each side draws them from its own node array: these put our flags where THUGPRO's are, and our spawn points as THUGPRO's. TP-13 .. TP-19 (the user's decision 2026-10-20: everything THUGPRO changed, as data under the flag): its other hand edits of THPS3's nodes and collision - moved, flags, terrain, removed, renamed, rails, collision. Level keys are our (= THUGPRO's = THPS3's) level names. Read by compat/compat.ts; `thps3_levels.ts convert --compat none` leaves all of it out (THPS3's own two bases). Regenerate: node tools/pipeline/run.ts thps3_levels/thugpro_compare.ts --extract-thugpro compat/thugpro/thps3_levels.json",
+  "scopes": {
+    "_note": "Which sections act outside network games (profile.ts load('free-skate')): identity - what a level has one of, whatever the mode (its name, its frame, its files' form); restarts - THUGPRO's restarts (of a section that also edits other nodes, the edits to Restart nodes only); kill_zones; thugpro_new - the register rows of its entries that are restarts or kill zones. Every other section: network games only.",
+    "identity": [],
+    "restarts": ["spawns", "ungrounded_spawns", "team_nodes", "moved", "flags", "removed", "renamed"],
+    "kill_zones": ["kill_zones"],
+    "thugpro_new": ["TPN-THPS3-2", "TPN-THPS3-4"],
+    "network": ["ctf_flags", "terrain", "rails", "goal_objects", "collision_format", "collision", "free_skate", "hand_edits", "goal_scripts"]
+  },
   "ctf_flags": {
     "_register": "TP-10",
     "_source": "THUGPRO's installed data\\pre\\<level>_scripts.prx, levels\\<level>\\<level>.qb: TRG_CTF_Red / _Blue (+ _Base) - pos in THUG2's world (Pos; Position with z negated), angles as they are. Extracted by thug2-thps3-level-converter/thps3_levels/thugpro_compare.ts --extract-thugpro.",

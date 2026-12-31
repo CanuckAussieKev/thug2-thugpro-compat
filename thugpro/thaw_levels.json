@@ -1,5 +1,13 @@
 {
   "_comment": "THUGPRO compatibility for the THAW level ports (thug2-thaw-level-converter/thaw_levels). Each entry is registered in README.md here (TP-1...). Online a level is known only by its load script's checksum (messages 0x46 / 0x33) and positions travel as world coordinates (0x23): these make our files agree with THUGPRO's own THAW ports. Read by compat/compat.py; `thaw_levels.py convert --compat none` leaves all of it out.",
+  "scopes": {
+    "_note": "Which sections act outside network games (profile.ts load('free-skate')): identity - what a level has one of, whatever the mode (its name, its frame, its files' form); restarts - THUGPRO's restarts (of a section that also edits other nodes, the edits to Restart nodes only); kill_zones; thugpro_new - the register rows of its entries that are restarts or kill zones. Every other section: network games only.",
+    "identity": ["level_names", "net_position_scale", "frame_kept", "frame_adjust", "collision_format", "face_flags", "full_archive", "prefix_kept", "node_classes"],
+    "restarts": ["spawns", "node_edits", "node_flags", "removed", "added"],
+    "kill_zones": ["kill_zones"],
+    "thugpro_new": [],
+    "network": ["spawns_not_applied", "collision", "collision_scope", "node_flag_values", "notes", "hand_edits", "goal_scripts"]
+  },
   "level_names": {
     "_register": "TP-1",
     "Z_CH": "skatepark",

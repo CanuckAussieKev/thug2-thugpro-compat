@@ -10,11 +10,13 @@
 //     restart, ped, vehicle, bouncy object, climbing node or path point (SOLID_CLASSES); geometry or a model with
 //     collision faces (the converter's `collides`); or a node whose TriggerScript - run when it is made - does more than
 //     show, hide or sound things (core's script_effects.nonPhysicalScripts).
+// (round NETSCOPE) This judges a network game's level. Outside network games none of THUGPRO's node edits are applied but
+// those to restarts (profile.ts "free-skate", restartNode).
 // Before this rule THPS3's Skater Island drew its six cannon flashes all the time: TP-14 took CreatedAtStart off
 // SI_ParticlesOff (THUGPRO has its own particles), whose script hides THPS3's particle systems at the start.
 
 import type { QbValue } from "thug2-level-converter-core/level_port/qb.ts";
-import { Name, Struct } from "thug2-level-converter-core/level_port/qb.ts";
+import { checksum, Name, Struct } from "thug2-level-converter-core/level_port/qb.ts";
 
 // Flags that act only in a network game (TrickObject: Graffiti's tagged objects - a network / split-screen game).
 export const NET_ONLY_FLAGS: ReadonlySet<string> = new Set([
@@ -63,6 +65,13 @@ const classOf = (node: Struct, names: ReadonlyMap<number, string>): string => {
     const value = node.get("Class");
     return (value instanceof Name ? (names.get(value.value) ?? "") : "").toLowerCase();
 };
+
+// Whether a node is a restart - the only nodes THUGPRO's edits reach outside network games (profile.ts restartsOnly).
+const RESTART = checksum("Restart");
+export function restartNode(node: Struct): boolean {
+    const cls = node.get("Class");
+    return cls instanceof Name && cls.value === RESTART;
+}
 
 // Whether an edit to `node` (CreatedAtStart, its place, its name, taking it out or adding it) changes anything physical.
 export function physicalNode(node: Struct, names: ReadonlyMap<number, string>, facts: NodeFacts): boolean {

@@ -1,9 +1,18 @@
 // NOT ORIGINAL - the THUGPRO compatibility profile: the data that makes our generated files agree with THUGPRO's for
 // online play (thugpro/README.md: the register, every TP-n entry; thugpro/<tool>.json: its data, one file per
 // converter), on thug2-level-converter-core's profile mechanism (compat/compat.ts: Profile, none, entryList). The
-// converters' --compat choices are this module's PROFILES: "thugpro" (the default) or "none" (no compatibility data).
+// converters' --compat choices are this module's PROFILES (round NETSCOPE - the user: THUGPRO's edits in network games
+// only; the exception: kill zones and restarts follow THUGPRO in free skate too):
+//   thugpro      everything: what a network game plays (the default - a converter then makes the other two too:
+//                core level_port/mode_layers.ts);
+//   free-skate   what acts outside network games: the sections a file's `scopes` list as identity, restarts and
+//                kill_zones (its restart sections' edits to Restart nodes only: restartsOnly), of THUGPRO's own content
+//                the rows it lists;
+//   identity     only what a level has one of whatever the mode - its name, its frame, its files' form: the source
+//                game's level under the ids the other two use;
+//   none         no compatibility data: the source game's level.
 //
-//   const profile = compat.load("thugpro");        // or compat.load("none") - compat: this module, imported by name
+//   const profile = compat.load("thugpro");        // compat: this module, imported by name
 //                                                  // (thug2-thugpro-compat/profile.ts) in another repository
 //   profile.section("thaw_levels", "level_names")  ->  {Z_CH: "skatepark", ...}
 
@@ -16,7 +25,7 @@ export { type Entry, OPS, type Op, Profile } from "thug2-level-converter-core/co
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPOSITORY = "thug2-thugpro-compat";
-export const PROFILES = ["thugpro", "none"] as const;
+export const PROFILES = ["thugpro", "free-skate", "identity", "none"] as const;
 export type ProfileName = (typeof PROFILES)[number];
 
 // The folder of the profile's files (thugpro/: the register - README.md - and its data).
@@ -26,8 +35,53 @@ export function load(name: string): core.Profile {
     if (!(PROFILES as readonly string[]).includes(name)) {
         throw new RangeError(`no compatibility profile ${quotedText(name)} (${PROFILES.join(", ")})`);
     }
-    return name === "none" ? core.none() : new core.Profile(name, profileFolder());
+    if (name === "none") return core.none();
+    return name === "thugpro" ? new core.Profile(name, profileFolder()) : new ScopedProfile(name, profileFolder());
 }
+
+// Which of a data file's sections act where (its `scopes`): every section is in one of the lists.
+export interface Scopes {
+    identity: string[]; // one per level, whatever the mode
+    restarts: string[]; // free skate too: spawns, and other nodes' edits where the node is a Restart
+    kill_zones: string[]; // free skate too
+    thugpro_new: string[]; // the register rows of thugpro_new's entries that are restarts or kill zones
+    network: string[]; // network games only
+}
+
+export function scopesOf(file: Readonly<Record<string, unknown>>): Scopes {
+    const s = (file.scopes ?? {}) as Partial<Scopes>;
+    return {
+        identity: s.identity ?? [],
+        restarts: s.restarts ?? [],
+        kill_zones: s.kill_zones ?? [],
+        thugpro_new: s.thugpro_new ?? [],
+        network: s.network ?? [],
+    };
+}
+
+// "free-skate" and "identity": the register's files with only the sections of their scope.
+class ScopedProfile extends core.Profile {
+    private readonly scoped = new Map<string, Record<string, unknown>>();
+
+    override file(tool: string): Record<string, unknown> {
+        const had = this.scoped.get(tool);
+        if (had !== undefined) return had;
+        const all = super.file(tool);
+        const scopes = scopesOf(all);
+        const freeSkate = this.name === "free-skate";
+        const keep = new Set([...scopes.identity, ...(freeSkate ? [...scopes.restarts, ...scopes.kill_zones] : [])]);
+        const out = Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith("_") || keep.has(k)));
+        const own = all.thugpro_new as { entries?: core.Entry[] } | undefined;
+        if (freeSkate && scopes.thugpro_new.length && own?.entries !== undefined)
+            out.thugpro_new = { ...own, entries: own.entries.filter((e) => scopes.thugpro_new.includes(e.id)) };
+        this.scoped.set(tool, out);
+        return out;
+    }
+}
+
+// Whether a profile's node edits are for Restart nodes only (free skate's: a register section of moved, flagged, removed
+// or added nodes holds every kind of node).
+export const restartsOnly = (profile: core.Profile): boolean => profile.name === "free-skate";
 
 // The two sections of a differences file (thugpro/<tool>.json) written as entry lists (core.entryList: {id, op,
 // target, why, ...}):

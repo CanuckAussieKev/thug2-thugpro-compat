@@ -462,8 +462,7 @@
               }
             ]
           },
-          "note": "applied as the state after loading only; a host switching it needs THUGPRO's messages 155-159",
-          "scope": "outside career"
+          "note": "applied as the state after loading only; a host switching it needs THUGPRO's messages 155-159"
         },
         {
           "id": "T2-BO-4",
@@ -1076,8 +1075,7 @@
           ],
           "level_setup": {
             "setup_script": "thugpro_BA_Setup"
-          },
-          "scope": "outside career"
+          }
         },
         {
           "id": "T2-BA-2",
@@ -1416,8 +1414,7 @@
               "from": "thugpro_ba.prx: levels\\ba\\ba_thugpro.qb",
               "crc": 3101319634
             }
-          ],
-          "scope": "outside career"
+          ]
         },
         {
           "id": "T2-BA-6",
@@ -1856,8 +1853,7 @@
               "from": "thugpro_qb.prx: qb\\thugpro\\thugpro_utils.qb",
               "crc": 218923680
             }
-          ],
-          "scope": "outside career"
+          ]
         },
         {
           "id": "T2-BA-7",
@@ -2219,8 +2215,7 @@
               "crc": 3193887948
             }
           ],
-          "scripts": [],
-          "scope": "outside career"
+          "scripts": []
         },
         {
           "id": "T2-AU-4",
@@ -3021,8 +3016,7 @@
             "created_at_start": {
               "off": ["Geo_PreEvent_A_InvColl01", "Geo_PreEvent_A_Wall01"]
             }
-          },
-          "scope": "outside career"
+          }
         },
         {
           "id": "T2-AU-11",
@@ -3038,8 +3032,7 @@
             "created_at_start": {
               "off": ["Geo_TrashBin02_Shadow", "Geo_TrashBin01_Shadow", "Geo_PreEvent_A_Wall02"]
             }
-          },
-          "scope": "outside career"
+          }
         },
         {
           "id": "T2-AU-12",
@@ -3121,8 +3114,7 @@
                 "TriggerScript": null
               }
             }
-          },
-          "scope": "outside career"
+          }
         },
         {
           "id": "T2-AU-14",
@@ -3714,7 +3706,6 @@
               }
             }
           },
-          "scope": "network games only",
           "original_objects": ["skylight02", "skylight08", "Skylight09"],
           "note": "TPFIX (the user, 2026-12-08): THUGPRO's one-sided trigger faces are a defect against THUG2. skylight02 (ShatterAndDie of its own faces, all non-collidable), skylight08 / Skylight09 (no TriggerScript) change nothing physical: the original's two-sided faces in every mode (original_objects). Skylight001 runs SC_WoodPlank, which kills Plank_TriggerBox01 (12 solid faces) on the triggering machine (no NetEnabled: local): physical, so THUGPRO's faces in network games only."
         },
@@ -4030,7 +4021,6 @@
               }
             }
           },
-          "scope": "network games only",
           "note": "TPFIX (the user, 2026-12-08): THUGPRO's one-sided trigger faces are a defect against THUG2; spray_03 runs DJ_Spray2, which shatters Jam_GOAL_Valve03 (44 solid faces) on the triggering machine (no NetEnabled: local): physical, so THUGPRO's faces in network games only, the original's elsewhere."
         },
         {
@@ -4280,8 +4270,7 @@
               "crc": 3125994887
             }
           ],
-          "scripts": [],
-          "scope": "outside career"
+          "scripts": []
         },
         {
           "id": "T2-LA-3",
@@ -4319,8 +4308,7 @@
               "crc": 1972264121
             }
           ],
-          "scripts": [],
-          "scope": "outside career"
+          "scripts": []
         },
         {
           "id": "T2-LA-4",
@@ -4828,7 +4816,6 @@
               }
             }
           },
-          "scope": "network games only",
           "original_objects": [
             "TRGP_Gap_FuckPolice01",
             "TRGP_Gap_FuckPolice02",
