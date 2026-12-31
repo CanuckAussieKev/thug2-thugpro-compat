@@ -39,7 +39,7 @@ network game (core `level_port/mode_layers.ts`; the game's `engine/file/data_ove
 `scopes.network` lists the sections of network games only; a section in no list is an error (`profile.test.ts`), so a new
 one is placed by hand. THUG2's own levels (TP-42) have no `scope` per entry any more: every entry is a network game's but
 those whose `what` is kill zones or restarts, which also act in every mode but story and classic
-(`thug2_levels/thugpro_apply.ts` everyModeEntry: T2-BA-3, T2-BA-4, T2-BO-8). Below, "in every mode" in an entry's text
+(`thug2_levels/thugpro_apply.ts` everyModeEntry: T2-BA-4's 23 trigger scripts, T2-BO-8). Below, "in every mode" in an entry's text
 means in the network conversion of every level; where it acts is this section's rule.
 
 `node level_port/mode_layers.ts <converted> --network <folder> --source <folder>` (core) audits a converted game: the
