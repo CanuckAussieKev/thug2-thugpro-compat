@@ -6,7 +6,7 @@
     "restarts": ["spawns", "node_edits", "node_flags", "removed", "added"],
     "kill_zones": ["kill_zones"],
     "thugpro_new": [],
-    "network": ["spawns_not_applied", "collision", "collision_scope", "node_flag_values", "notes", "hand_edits", "goal_scripts"]
+    "network": ["spawns_not_applied", "collision", "node_flag_values", "notes", "hand_edits", "goal_scripts"]
   },
   "level_names": {
     "_register": "TP-1",
@@ -38148,11 +38148,6 @@
         }
       }
     }
-  },
-  "collision_scope": {
-    "_register": "TP-9",
-    "_note": "Which TP-9 face edits (`collision`) only network games get: an edit that sets any bit of network_only_set (16 = 0x10, non-collidable) goes into the level's second collision file, <level>_network.col.xbx, which THUG2 loads in a network game; every other mode loads <level>.col.xbx with THAW's face (round FIX B3). Why: THAW's skater collides with those faces and THUGPRO's passes through them - a physical change, so single-player keeps THAW's form and network games THUGPRO's (Sv2's three hydrant waters, El's park tree, Ma's graffiti 14: 114 faces). Written by hand; --extract-thugpro keeps it",
-    "network_only_set": 16
   },
   "node_flag_values": {
     "_register": "TP-40",
